@@ -1,0 +1,107 @@
+{
+  "asOf": "2026-10-22",
+  "source": "https://jutranchi.ac.in/",
+  "note": "Curated official-source snapshot, not an automatically synced live feed. Each item points to an official JUT page, archive, or PDF.",
+  "entries": [
+    {
+      "id": "micron-placement-2026-10-08",
+      "title": "Registration link — Micron placement drive",
+      "date": "2026-10-08",
+      "kind": "News",
+      "summary": "JUT listed a registration link for attending the Micron placement drive.",
+      "url": "https://jutranchi.ac.in/?page_id=1981",
+      "sourceLabel": "JUT official news archive",
+      "linkLabel": "Open news entry"
+    },
+    {
+      "id": "mtech-interview-2026-10-06",
+      "title": "Personal interview for M.Tech. admission (2026–28)",
+      "date": "2026-10-06",
+      "kind": "Notification",
+      "summary": "The official M.Tech section lists the interview notice and related admission documents.",
+      "url": "https://jutranchi.ac.in/?page_id=6193",
+      "sourceLabel": "JUT official M.Tech page",
+      "linkLabel": "Open notice page"
+    },
+    {
+      "id": "pool-campus-btech-2026-09-25",
+      "title": "Pool campus drive for B.E./B.Tech students",
+      "date": "2026-09-25",
+      "kind": "News",
+      "summary": "JUT announced a pool campus drive scheduled for 10 October 2026.",
+      "url": "https://jutranchi.ac.in/?page_id=1981",
+      "sourceLabel": "JUT official news archive",
+      "linkLabel": "Open news entry"
+    },
+    {
+      "id": "pool-campus-diploma-2026-09-25",
+      "title": "Pool campus drive for Diploma Engineering students",
+      "date": "2026-09-25",
+      "kind": "News",
+      "summary": "JUT listed a pool campus drive scheduled for 9 October 2026.",
+      "url": "https://jutranchi.ac.in/?page_id=1981",
+      "sourceLabel": "JUT official news archive",
+      "linkLabel": "Open news entry"
+    },
+    {
+      "id": "mtech-admission-2026-09-16",
+      "title": "M.Tech. admission notice (session 2026–28)",
+      "date": "2026-09-16",
+      "kind": "Notification",
+      "summary": "Admission updates and downloadable notices are listed in JUT's official M.Tech section.",
+      "url": "https://jutranchi.ac.in/?page_id=6193",
+      "sourceLabel": "JUT official M.Tech page",
+      "linkLabel": "Open notice page"
+    },
+    {
+      "id": "phd-research-scholars-2026-09-12",
+      "title": "Notification for Ph.D. research scholars",
+      "date": "2026-09-12",
+      "kind": "Notification",
+      "summary": "JUT listed a notification related to its Ph.D. research scholars.",
+      "url": "https://jutranchi.ac.in/?page_id=1979",
+      "sourceLabel": "JUT official notifications",
+      "linkLabel": "Open notice board"
+    },
+    {
+      "id": "crystalvision-interview-2026-09-08",
+      "title": "CrystalVision interview schedule",
+      "date": "2026-09-08",
+      "kind": "News",
+      "summary": "JUT listed an interview schedule for CrystalVision Ark Pvt. Ltd.",
+      "url": "https://jutranchi.ac.in/?page_id=1981",
+      "sourceLabel": "JUT official news archive",
+      "linkLabel": "Open news archive"
+    },
+    {
+      "id": "exam-postponement-2026-09-06",
+      "title": "Exam postponement notice and revised date",
+      "date": "2026-09-06",
+      "kind": "Notification",
+      "summary": "JUT published a notice about examinations scheduled for 7 September and the revised date of 12 September 2026.",
+      "url": "https://jutranchi.ac.in/?page_id=1981",
+      "sourceLabel": "JUT official news archive",
+      "linkLabel": "Open notice source"
+    },
+    {
+      "id": "revised-btech-exam-2026-08-21",
+      "title": "Revised B.Tech. 2nd semester examination programme",
+      "date": "2026-08-21",
+      "kind": "Notification",
+      "summary": "The revised examination programme is listed in JUT's official news and update archive.",
+      "url": "https://jutranchi.ac.in/?page_id=1981",
+      "sourceLabel": "JUT official news archive",
+      "linkLabel": "Open notice source"
+    },
+    {
+      "id": "academic-calendar-2025-26",
+      "title": "Academic & Examination Calendar for Academic Year 2025–26",
+      "date": "2026-05-08",
+      "kind": "Notification",
+      "summary": "Open the official university PDF containing the 2025–26 academic and examination calendar.",
+      "url": "https://jutranchi.ac.in/wp-content/uploads/2025/08/Academic-Calendar-2025-26-1.pdf",
+      "sourceLabel": "Official JUT PDF",
+      "linkLabel": "Open PDF notification"
+    }
+  ]
+}

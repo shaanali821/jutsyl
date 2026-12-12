@@ -1,0 +1,214 @@
+{
+  "dataset": "JUTSYL Individual Uploaded Book PDF Inventory",
+  "created_from": "Current conversation file listing and syllabus-to-book matching",
+  "status": "individual_filename_inventory_checked",
+  "important_limitations": [
+    "This inventory covers individually surfaced PDFs in the conversation file list, not the internal directory of JUTSYL.part1.rar or JUTSYL.part2.rar.",
+    "Filename matching confirms a file is present in the uploaded-file list, not that its contents, edition, completeness, OCR quality, or licence have been fully inspected.",
+    "Use only public-domain, openly licensed, or otherwise authorized book links/files in a public app. Many textbook PDFs are copyrighted."
+  ],
+  "syllabus_matched_files": [
+    {
+      "filename": "advanced-engineering-mathematics_by-erwin-kreyszig-__10th_edition-1.pdf",
+      "matched_course": "BSM01 Engineering Mathematics I; BSM02 Engineering Mathematics II",
+      "matched_book": "Advanced Engineering Mathematics — Erwin Kreyszig, 10th edition",
+      "file_status": "present_in_conversation_files",
+      "metadata_review": "filename supports title/edition; title page not independently checked"
+    },
+    {
+      "filename": "Lang-linear-algebra.pdf",
+      "matched_course": "BSM01 Engineering Mathematics I",
+      "matched_book": "Linear Algebra — Serge Lang",
+      "file_status": "present_in_conversation_files",
+      "metadata_review": "filename match; edition not independently checked"
+    },
+    {
+      "filename": "Gilbert_Strang_Linear_Algebra_and_Its_Applicatio_230928_225121.pdf",
+      "matched_course": "BSM01 Engineering Mathematics I",
+      "matched_book": "Linear Algebra and Its Applications — Gilbert Strang",
+      "file_status": "present_in_conversation_files",
+      "metadata_review": "filename match; edition not independently checked"
+    },
+    {
+      "filename": "elementary_linear_algebra_10th_edition.pdf",
+      "matched_course": "BSM01 Engineering Mathematics I",
+      "matched_book": "Elementary Linear Algebra — Howard Anton and Chris Rorres",
+      "file_status": "present_in_conversation_files",
+      "metadata_review": "filename indicates 10th edition; title page not independently checked"
+    },
+    {
+      "filename": "Griffiths - Introduction to quantum mechanics.pdf",
+      "matched_course": "BSP01 Engineering Physics",
+      "matched_book": "Introduction to Quantum Mechanics — David J. Griffiths",
+      "file_status": "present_in_conversation_files",
+      "metadata_review": "filename match; edition not independently checked"
+    },
+    {
+      "filename": "Beiser_Concepts of Modern Physics_2003_MP.pdf",
+      "matched_course": "BSP01 Engineering Physics",
+      "matched_book": "Concepts of Modern Physics — Arthur Beiser",
+      "file_status": "present_in_conversation_files",
+      "metadata_review": "file listing confirms 2003 in filename; verify edition/publisher on title page"
+    },
+    {
+      "filename": "Introduction to SOLID STATE CHARLES kittel.pdf",
+      "matched_course": "BSP01 Engineering Physics",
+      "matched_book": "Introduction to Solid State Physics — Charles Kittel",
+      "file_status": "present_in_conversation_files",
+      "metadata_review": "filename match"
+    },
+    {
+      "filename": "Solid State Electronic Devices Ben G. Streetman  Sanjay Kumar Banerjee.pdf",
+      "matched_course": "BSP01 Engineering Physics; ESEL2 Elements of Electronics Engineering",
+      "matched_book": "Solid State Electronic Devices — Ben G. Streetman and Sanjay Banerjee",
+      "file_status": "present_in_conversation_files",
+      "metadata_review": "filename match"
+    },
+    {
+      "filename": "thyagarajan-ghatak_lasers_fundamentals-and-practices.pdf",
+      "matched_course": "BSP01 Engineering Physics",
+      "matched_book": "Lasers — K. Thyagarajan and A. K. Ghatak",
+      "file_status": "present_in_conversation_files",
+      "metadata_review": "filename uses alternate subtitle; check exact syllabus edition before publication"
+    },
+    {
+      "filename": "ENGINEERING PHYSICS P.S. Aithal H. J. Ravindra.pdf",
+      "matched_course": "BSP01 Engineering Physics (supplementary candidate; not matched to the extracted prescribed-book list)",
+      "matched_book": "Engineering Physics — P. S. Aithal and H. J. Ravindra",
+      "file_status": "present_in_conversation_files",
+      "metadata_review": "supplementary only; do not mark as a syllabus-listed book unless verified in the source section"
+    },
+    {
+      "filename": "Basics-of-Electrical-and-Electronics-Engineering-min.pdf",
+      "matched_course": "ESEE1/ESBE1 (candidate course match; verify title against exact syllabus book list)",
+      "matched_book": "Basics of Electrical and Electronics Engineering",
+      "file_status": "present_in_conversation_files",
+      "metadata_review": "filename verified; precise course/edition match needs review"
+    },
+    {
+      "filename": "Fundamentals_of_Electrical_Engineering_I_9648.pdf",
+      "matched_course": "ESEE1 Basics of Electrical Engineering (candidate reference)",
+      "matched_book": "Fundamentals of Electrical Engineering I",
+      "file_status": "present_in_conversation_files",
+      "metadata_review": "candidate reference; check if the syllabus lists this exact title"
+    },
+    {
+      "filename": "ENGINEERING MECHANICS STATICS R. C. HIBBELER.pdf",
+      "matched_course": "ESEM1 Engineering Mechanics",
+      "matched_book": "Engineering Mechanics: Statics — R. C. Hibbeler",
+      "file_status": "present_in_conversation_files",
+      "metadata_review": "filename match"
+    },
+    {
+      "filename": "ENGINEERING MECHANICS DYNAMICS R. C. Hibbeler.pdf",
+      "matched_course": "ESEM1 Engineering Mechanics",
+      "matched_book": "Engineering Mechanics: Dynamics — R. C. Hibbeler",
+      "file_status": "present_in_conversation_files",
+      "metadata_review": "filename match"
+    },
+    {
+      "filename": "Engineering Mechanics Statics 5th Edition Textbook.pdf",
+      "matched_course": "ESEM1 Engineering Mechanics (candidate reference)",
+      "matched_book": "Engineering Mechanics: Statics — likely Bedford/Fowler; confirm title page",
+      "file_status": "present_in_conversation_files",
+      "metadata_review": "filename insufficient to confirm authors; do not merge with another title without inspection"
+    },
+    {
+      "filename": "ENGINEERING MECHANICS VOL1 STATICS J.L. MERIAM.pdf",
+      "matched_course": "ESEM1 Engineering Mechanics",
+      "matched_book": "Engineering Mechanics: Statics — Meriam/Kraige",
+      "file_status": "present_in_conversation_files",
+      "metadata_review": "filename match"
+    },
+    {
+      "filename": "ENGINEERING MECHANICS VOLUME 2 DYNAMICS J. L. MERIAM  L. G. KRAIGE  J. N. BOLTON.pdf",
+      "matched_course": "ESEM1 Engineering Mechanics",
+      "matched_book": "Engineering Mechanics: Dynamics — Meriam/Kraige/Bolton",
+      "file_status": "present_in_conversation_files",
+      "metadata_review": "filename match"
+    },
+    {
+      "filename": "how-to-solve-it-by-computer-r-g-dromey-for-unit-1.pdf",
+      "matched_course": "ESPP1 Programming for Problem Solving",
+      "matched_book": "How to Solve It by Computer — R. G. Dromey",
+      "file_status": "present_in_conversation_files",
+      "metadata_review": "filename match"
+    },
+    {
+      "filename": "PROBLEM SOLVING  AND PROGRAMMING Maureen Sprankle.pdf",
+      "matched_course": "ESPP1 Programming for Problem Solving",
+      "matched_book": "Problem Solving and Programming Concepts — Maureen Sprankle (candidate; title page needed)",
+      "file_status": "present_in_conversation_files",
+      "metadata_review": "filename does not establish full title/edition"
+    },
+    {
+      "filename": "python-programming-using-problem-solving-approach-9780199480173_compress.pdf",
+      "matched_course": "ESPP1 Programming for Problem Solving (candidate reference)",
+      "matched_book": "Python Programming Using a Problem-Solving Approach",
+      "file_status": "present_in_conversation_files",
+      "metadata_review": "ISBN-like filename; inspect title page for author/edition and exact syllabus match"
+    },
+    {
+      "filename": "[Kernighan-Ritchie]The_C_Programming_Language.pdf",
+      "matched_course": "ESPP1 Programming for Problem Solving (supplementary candidate)",
+      "matched_book": "The C Programming Language — Kernighan and Ritchie",
+      "file_status": "present_in_conversation_files",
+      "metadata_review": "supplementary candidate; not added to prescribed list without syllabus confirmation"
+    },
+    {
+      "filename": "Kieran-Healy-Data-Visualization_-A-Practical-Introduction-Princeton-University-Press-2019.pdf",
+      "matched_course": "VSC01 Data Visualization and Pre-processing",
+      "matched_book": "Data Visualization: A Practical Introduction — Kieran Healy",
+      "file_status": "present_in_conversation_files",
+      "metadata_review": "filename match; syllabus extraction says 2018 while filename says 2019; resolve against title page"
+    },
+    {
+      "filename": "Data Visualization Principles and Practice Alexandru Telea SECOND EDITION.pdf",
+      "matched_course": "VSC01 Data Visualization and Pre-processing",
+      "matched_book": "Data Visualization: Principles and Practice — Alexandru C. Telea, second edition",
+      "file_status": "present_in_conversation_files",
+      "metadata_review": "filename match"
+    },
+    {
+      "filename": "Information Dashboard Design BY STEPHEN FEW.pdf",
+      "matched_course": "VSC01 Data Visualization and Pre-processing",
+      "matched_book": "Information Dashboard Design — Stephen Few",
+      "file_status": "present_in_conversation_files",
+      "metadata_review": "filename match; edition/year not independently checked"
+    },
+    {
+      "filename": "Data Preprocessing.pdf",
+      "matched_course": "VSC01 Data Visualization and Pre-processing (candidate; identity incomplete)",
+      "matched_book": "Data Preprocessing — title/author not confirmed",
+      "file_status": "present_in_conversation_files",
+      "metadata_review": "do not assert this is the Daniel Garfield title until title page inspected"
+    }
+  ],
+  "additional_present_files_needing_course_match": [
+    {
+      "filename": "ELECTRICAL AND ELECTRONICS ENGINEERING CATALOGUE 2017.pdf",
+      "file_status": "present_in_conversation_files",
+      "reason": "Appears to be a catalogue/document rather than a single prescribed textbook; inspect before classifying."
+    }
+  ],
+  "unpacked_archives": [
+    {
+      "filename": "JUTSYL.part1.rar",
+      "size_bytes": 524288000,
+      "status": "provided_in_batch_1_and_retrieved_to_working_environment",
+      "extraction_status": "pending"
+    },
+    {
+      "filename": "JUTSYL.part2.rar",
+      "size_bytes": 44297797,
+      "status": "provided_in_batch_2_and_retrieved_to_working_environment",
+      "extraction_status": "pending"
+    },
+    {
+      "filename": "JUTSYL_PYQs(1).zip",
+      "size_bytes": 51135344,
+      "status": "contents_not_exhaustively_enumerated",
+      "extraction_status": "pending"
+    }
+  ]
+}

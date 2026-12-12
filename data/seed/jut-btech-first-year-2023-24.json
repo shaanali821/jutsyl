@@ -1,0 +1,374 @@
+{
+  "datasetVersion": "0.1.0",
+  "status": "partial_import_needs_review",
+  "sourceDocument": {
+    "title": "Tentative Revised Curriculum/Syllabus — B.Tech First Year (as per NEP)",
+    "university": "Jharkhand University of Technology, Ranchi",
+    "filename": "Tentative-Syllabus-B.TECH-as-per-NEP.pdf",
+    "session": "2023-2024",
+    "pages": 74,
+    "sourceType": "user-provided PDF",
+    "verificationNote": "This is a tentative/revised syllabus for session 2023-2024. Confirm against the latest official JUT syllabus before marking any record current or official."
+  },
+  "branchGroups": [
+    {
+      "id": "engg-computing-electrical",
+      "label": "EE, EEE, ECE, CSE, IT, Cybersecurity, Data Science",
+      "branchCodes": [
+        "EE",
+        "EEE",
+        "ECE",
+        "CSE",
+        "IT",
+        "CY",
+        "DS"
+      ],
+      "semesters": [
+        1,
+        2
+      ],
+      "sourcePage": 2
+    },
+    {
+      "id": "engg-core-other",
+      "label": "Mechanical, Civil, Metallurgical, Chemical, Production, Mining, Fashion Technology",
+      "branchCodes": [
+        "ME",
+        "CE",
+        "MT",
+        "CH",
+        "PR",
+        "MN",
+        "FT"
+      ],
+      "semesters": [
+        1,
+        2
+      ],
+      "verificationNote": "Branch-specific tables need separate extraction and review before import."
+    }
+  ],
+  "courses": [
+    {
+      "code": "BSM01",
+      "title": "Engineering Mathematics I",
+      "semester": 1,
+      "branchGroupId": "engg-computing-electrical",
+      "credits": 4,
+      "category": "BSC",
+      "sourcePage": 2,
+      "verificationStatus": "extracted_needs_review",
+      "textbooks": [
+        {
+          "title": "Advanced Engineering Mathematics",
+          "author": "Erwin Kreyszig",
+          "edition": "10th edition",
+          "publisher": "Wiley Eastern Ltd.",
+          "kind": "textbook"
+        }
+      ],
+      "referenceBooks": [
+        {
+          "title": "Linear Algebra",
+          "author": "Serge Lang",
+          "edition": "3rd edition",
+          "publisher": "Springer"
+        },
+        {
+          "title": "Linear Algebra and Its Applications",
+          "author": "Gilbert Strang",
+          "edition": "4th edition",
+          "publisher": "Cengage Learning"
+        },
+        {
+          "title": "Elementary Linear Algebra",
+          "authors": [
+            "Howard Anton",
+            "Chris Rorres"
+          ],
+          "edition": "10th edition",
+          "publisher": "John Wiley & Sons"
+        },
+        {
+          "title": "Calculus for Scientists and Engineers",
+          "author": "K. D. Joshi",
+          "publisher": "CRC Press"
+        },
+        {
+          "title": "A Course in Calculus and Real Analysis",
+          "authors": [
+            "Sudhir Ghorpade",
+            "Balmohan Limaye"
+          ],
+          "edition": "1st edition",
+          "publisher": "Springer-Verlag, New York"
+        }
+      ]
+    },
+    {
+      "code": "BSP01",
+      "title": "Engineering Physics",
+      "semester": 1,
+      "branchGroupId": "engg-computing-electrical",
+      "credits": 4,
+      "category": "BSC",
+      "sourcePage": 2,
+      "verificationStatus": "extracted_needs_review",
+      "learningResources": [
+        {
+          "title": "Introduction to Quantum Mechanics",
+          "author": "David J. Griffiths"
+        },
+        {
+          "title": "A Textbook of Engineering Physics",
+          "authors": [
+            "Avadhanulu",
+            "Kshirsagar"
+          ],
+          "publisher": "S. Chand"
+        },
+        {
+          "title": "Concepts of Modern Physics",
+          "author": "Arthur Beiser",
+          "publisher": "Tata McGraw-Hill"
+        },
+        {
+          "title": "Introduction to Solid State Physics",
+          "author": "Charles Kittel",
+          "publisher": "Wiley"
+        },
+        {
+          "title": "Solid State Physics",
+          "author": "S. O. Pillai",
+          "publisher": "New Age International"
+        },
+        {
+          "title": "Solid State Electronic Devices",
+          "authors": [
+            "Ben G. Streetman",
+            "Sanjay Banerjee"
+          ],
+          "publisher": "Pearson Prentice Hall"
+        },
+        {
+          "title": "Lasers: Theory and Applications",
+          "authors": [
+            "K. Thyagarajan",
+            "A. K. Ghatak"
+          ],
+          "publisher": "Macmillan India"
+        }
+      ]
+    },
+    {
+      "code": "ESEE1",
+      "title": "Basics of Electrical Engineering",
+      "semester": 1,
+      "branchGroupId": "engg-computing-electrical",
+      "credits": 3,
+      "category": "ESC",
+      "sourcePage": 2,
+      "verificationStatus": "extracted_needs_review"
+    },
+    {
+      "code": "ESEM1",
+      "title": "Engineering Mechanics",
+      "semester": 1,
+      "branchGroupId": "engg-computing-electrical",
+      "credits": 4,
+      "category": "ESC",
+      "sourcePage": 2,
+      "verificationStatus": "extracted_needs_review"
+    },
+    {
+      "code": "ESPP1",
+      "title": "Programming for Problem Solving",
+      "semester": 1,
+      "branchGroupId": "engg-computing-electrical",
+      "credits": 3,
+      "category": "ESC",
+      "sourcePage": 2,
+      "verificationStatus": "extracted_needs_review"
+    },
+    {
+      "code": "HSM01",
+      "title": "Indian Knowledge System",
+      "semester": 1,
+      "branchGroupId": "engg-computing-electrical",
+      "credits": 2,
+      "category": "IKS",
+      "sourcePage": 2,
+      "verificationStatus": "extracted_needs_review"
+    },
+    {
+      "code": "VSC01",
+      "title": "Data Visualization and Pre-processing",
+      "semester": 1,
+      "branchGroupId": "engg-computing-electrical",
+      "credits": 1,
+      "category": "VSEC",
+      "sourcePage": 2,
+      "verificationStatus": "extracted_needs_review",
+      "referenceBooks": [
+        {
+          "title": "Foundations of Data Visualization",
+          "authors": [
+            "Min Chen",
+            "Helwig Hauser",
+            "Penny Rheingans",
+            "Gerik Scheuermann"
+          ],
+          "publisher": "Springer",
+          "publicationYear": 2020
+        },
+        {
+          "title": "Data Visualization: A Handbook for Data Driven Design",
+          "author": "Andy Kirk",
+          "publisher": "SAGE Publications",
+          "publicationYear": 2019
+        },
+        {
+          "title": "Data Visualization: Principles and Practice",
+          "author": "Alexandru C. Telea",
+          "publisher": "CRC Press",
+          "publicationYear": 2014
+        },
+        {
+          "title": "Information Dashboard Design: Displaying Data for At-a-Glance Monitoring",
+          "author": "Stephen Few",
+          "edition": "2nd edition",
+          "publisher": "Analytics Press",
+          "publicationYear": 2013
+        },
+        {
+          "title": "Visualizing Data: Exploring and Explaining Data with the Processing Environment",
+          "author": "Ben Fry",
+          "publisher": "O'Reilly",
+          "publicationYear": 2008
+        },
+        {
+          "title": "Introduction to Data Mining",
+          "authors": [
+            "Pang-Ning Tan",
+            "Michael Steinbach",
+            "Vipin Kumar"
+          ],
+          "edition": "2nd edition",
+          "publisher": "Pearson Addison-Wesley"
+        }
+      ]
+    },
+    {
+      "code": "CCA01",
+      "title": "Sports/NSS/NCC/Yoga/Painting/Music/Classical Dance",
+      "semester": 1,
+      "branchGroupId": "engg-computing-electrical",
+      "credits": 1,
+      "category": "CCA",
+      "sourcePage": 2,
+      "verificationStatus": "extracted_needs_review"
+    },
+    {
+      "code": "BSM02",
+      "title": "Engineering Mathematics II",
+      "semester": 2,
+      "branchGroupId": "engg-computing-electrical",
+      "credits": 4,
+      "category": "BSC",
+      "sourcePage": 2,
+      "verificationStatus": "extracted_needs_review",
+      "textbooks": [
+        {
+          "title": "Advanced Engineering Mathematics",
+          "author": "Erwin Kreyszig",
+          "publisher": "Wiley Eastern Ltd.",
+          "edition": "10th edition"
+        }
+      ]
+    },
+    {
+      "code": "BSC02",
+      "title": "Engineering Chemistry",
+      "semester": 2,
+      "branchGroupId": "engg-computing-electrical",
+      "credits": 3,
+      "category": "BSC",
+      "sourcePage": 2,
+      "verificationStatus": "extracted_needs_review"
+    },
+    {
+      "code": "BSB02",
+      "title": "Biology for Engineers",
+      "semester": 2,
+      "branchGroupId": "engg-computing-electrical",
+      "credits": 2,
+      "category": "BSC",
+      "sourcePage": 2,
+      "verificationStatus": "extracted_needs_review"
+    },
+    {
+      "code": "ESEL2",
+      "title": "Elements of Electronics Engineering",
+      "semester": 2,
+      "branchGroupId": "engg-computing-electrical",
+      "credits": 3,
+      "category": "ESC",
+      "sourcePage": 2,
+      "verificationStatus": "extracted_needs_review"
+    },
+    {
+      "code": "ESED2",
+      "title": "Engineering Drawing and Computer Graphics",
+      "semester": 2,
+      "branchGroupId": "engg-computing-electrical",
+      "credits": 3,
+      "category": "ESC",
+      "sourcePage": 2,
+      "verificationStatus": "extracted_needs_review"
+    },
+    {
+      "code": "PCEL2",
+      "title": "Fundamentals of Measurement and Sensors",
+      "semester": 2,
+      "branchGroupId": "engg-computing-electrical",
+      "credits": 3,
+      "category": "PCC",
+      "sourcePage": 2,
+      "verificationStatus": "extracted_needs_review"
+    },
+    {
+      "code": "HSM02",
+      "title": "Communication Skills",
+      "semester": 2,
+      "branchGroupId": "engg-computing-electrical",
+      "credits": 1,
+      "category": "AEC",
+      "sourcePage": 2,
+      "verificationStatus": "extracted_needs_review"
+    },
+    {
+      "code": "CCA02",
+      "title": "Sports/NSS/NCC/Yoga/Painting/Music/Classical Dance",
+      "semester": 2,
+      "branchGroupId": "engg-computing-electrical",
+      "credits": 1,
+      "category": "CCA",
+      "sourcePage": 2,
+      "verificationStatus": "extracted_needs_review"
+    },
+    {
+      "code": "INT02",
+      "title": "Summer Internship",
+      "semester": 2,
+      "branchGroupId": "engg-computing-electrical",
+      "credits": 2,
+      "duration": "Minimum 4 weeks",
+      "sourcePage": 2,
+      "verificationStatus": "extracted_needs_review"
+    }
+  ],
+  "resourcePolicy": {
+    "referenceBookPdfs": "Do not upload or redistribute copyrighted book PDFs without permission. Prefer publisher/author open-access pages, library links, or authorized purchase/access links.",
+    "verification": "Records from this source must remain marked as needing review until cross-checked with the official latest syllabus."
+  }
+}

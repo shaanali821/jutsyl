@@ -1,0 +1,359 @@
+{
+  "dataset": "JUTSYL Supplementary Uploaded Book Library",
+  "purpose": "Catalog of user-provided PDFs that are supplementary to, or not yet confirmed against, the provided JUT syllabus.",
+  "metadata_method": "Title pages and front matter were inspected where readable; filenames were used only when PDF text extraction was unavailable. Unknown fields are left null rather than guessed.",
+  "file_integration_status": "metadata_catalogued_binary_files_not_yet_deployed_to_public_app",
+  "rights_policy": "Do not publicly host or redistribute copyrighted textbook PDFs without permission or an applicable open licence. Keep records and local-only references until rights are confirmed.",
+  "books": [
+    {
+      "id": "supp-linear-algebra-lang",
+      "title": "Linear Algebra",
+      "authors": [
+        "Serge Lang"
+      ],
+      "edition": "3rd",
+      "volume": null,
+      "publication_year": null,
+      "filename": "Lang-linear-algebra.pdf",
+      "syllabus_status": "also appears in first-year syllabus matching",
+      "metadata_evidence": "Title page inspected",
+      "rights_status": "review_required"
+    },
+    {
+      "id": "supp-strang-linear-algebra",
+      "title": "Linear Algebra and Its Applications",
+      "authors": [
+        "Gilbert Strang"
+      ],
+      "edition": "4th",
+      "volume": null,
+      "publication_year": null,
+      "filename": "Gilbert_Strang_Linear_Algebra_and_Its_Applicatio_230928_225121.pdf",
+      "syllabus_status": "also appears in first-year syllabus matching",
+      "metadata_evidence": "Title page inspected",
+      "rights_status": "review_required"
+    },
+    {
+      "id": "supp-elementary-linear-algebra",
+      "title": "Elementary Linear Algebra",
+      "authors": [
+        "Howard Anton",
+        "Chris Rorres"
+      ],
+      "edition": "10th",
+      "volume": null,
+      "publication_year": 2010,
+      "filename": "elementary_linear_algebra_10th_edition.pdf",
+      "syllabus_status": "supplementary/reference candidate",
+      "metadata_evidence": "Front matter inspected; copyright year shown",
+      "rights_status": "review_required"
+    },
+    {
+      "id": "supp-python-problem-solving",
+      "title": "Python Programming Using a Problem-Solving Approach",
+      "authors": null,
+      "edition": null,
+      "volume": null,
+      "publication_year": null,
+      "filename": "python-programming-using-problem-solving-approach-9780199480173_compress.pdf",
+      "syllabus_status": "supplementary programming resource",
+      "metadata_evidence": "Title page text extraction unavailable; author and edition need visual/manual review",
+      "rights_status": "review_required"
+    },
+    {
+      "id": "supp-streetman-devices",
+      "title": "Solid State Electronic Devices",
+      "authors": [
+        "Ben G. Streetman",
+        "Sanjay Kumar Banerjee"
+      ],
+      "edition": "7th",
+      "volume": null,
+      "publication_year": null,
+      "filename": "Solid State Electronic Devices Ben G. Streetman  Sanjay Kumar Banerjee.pdf",
+      "syllabus_status": "syllabus match/reference",
+      "metadata_evidence": "Title page inspected; Pearson Global Edition",
+      "rights_status": "review_required"
+    },
+    {
+      "id": "supp-lasers",
+      "title": "Lasers: Fundamentals and Applications",
+      "authors": [
+        "K. Thyagarajan",
+        "Ajoy Ghatak"
+      ],
+      "edition": "2nd",
+      "volume": null,
+      "publication_year": null,
+      "filename": "thyagarajan-ghatak_lasers_fundamentals-and-practices.pdf",
+      "syllabus_status": "supplementary/reference candidate",
+      "metadata_evidence": "Title page inspected; subtitle differs from filename",
+      "rights_status": "review_required"
+    },
+    {
+      "id": "supp-data-vis-healy",
+      "title": "Data Visualization: A Practical Introduction",
+      "authors": [
+        "Kieran Healy"
+      ],
+      "edition": null,
+      "volume": null,
+      "publication_year": 2019,
+      "filename": "Kieran-Healy-Data-Visualization_-A-Practical-Introduction-Princeton-University-Press-2019.pdf",
+      "syllabus_status": "supplementary data visualization",
+      "metadata_evidence": "Filename and visible title-page text; edition not shown in extracted pages",
+      "rights_status": "review_required"
+    },
+    {
+      "id": "supp-information-dashboard",
+      "title": "Information Dashboard Design",
+      "authors": [
+        "Stephen Few"
+      ],
+      "edition": "1st",
+      "volume": null,
+      "publication_year": 2006,
+      "filename": "Information Dashboard Design BY STEPHEN FEW.pdf",
+      "syllabus_status": "supplementary data visualization",
+      "metadata_evidence": "Front matter inspected",
+      "rights_status": "review_required"
+    },
+    {
+      "id": "supp-data-vis-telea",
+      "title": "Data Visualization: Principles and Practice",
+      "authors": [
+        "Alexandru C. Telea"
+      ],
+      "edition": "2nd",
+      "volume": null,
+      "publication_year": 2014,
+      "filename": "Data Visualization Principles and Practice Alexandru Telea SECOND EDITION.pdf",
+      "syllabus_status": "supplementary data visualization",
+      "metadata_evidence": "Title/copyright page inspected",
+      "rights_status": "review_required"
+    },
+    {
+      "id": "supp-data-preprocessing",
+      "title": "Data Preprocessing",
+      "authors": null,
+      "edition": null,
+      "volume": null,
+      "publication_year": null,
+      "filename": "Data Preprocessing.pdf",
+      "syllabus_status": "supplementary course chapter/notes; not a complete book confirmed",
+      "metadata_evidence": "Chapter 3 heading and contents inspected; source book/author not identified from provided pages",
+      "rights_status": "review_required"
+    },
+    {
+      "id": "supp-c-language",
+      "title": "The C Programming Language",
+      "authors": [
+        "Brian W. Kernighan",
+        "Dennis M. Ritchie"
+      ],
+      "edition": "2nd",
+      "volume": null,
+      "publication_year": 1988,
+      "filename": "[Kernighan-Ritchie]The_C_Programming_Language.pdf",
+      "syllabus_status": "supplementary programming resource",
+      "metadata_evidence": "Front matter inspected",
+      "rights_status": "review_required"
+    },
+    {
+      "id": "supp-kittel-solid-state",
+      "title": "Introduction to Solid State Physics",
+      "authors": [
+        "Charles Kittel"
+      ],
+      "edition": "8th",
+      "volume": null,
+      "publication_year": 2005,
+      "filename": "Introduction to SOLID STATE CHARLES kittel.pdf",
+      "syllabus_status": "syllabus match/reference",
+      "metadata_evidence": "Title/copyright page inspected",
+      "rights_status": "review_required"
+    },
+    {
+      "id": "supp-mechanics-hibbeler-dynamics",
+      "title": "Engineering Mechanics: Dynamics",
+      "authors": [
+        "R. C. Hibbeler"
+      ],
+      "edition": "14th (SI Units)",
+      "volume": null,
+      "publication_year": null,
+      "filename": "ENGINEERING MECHANICS DYNAMICS R. C. Hibbeler.pdf",
+      "syllabus_status": "syllabus/reference candidate",
+      "metadata_evidence": "Title page inspected",
+      "rights_status": "review_required"
+    },
+    {
+      "id": "supp-mechanics-hibbeler-statics",
+      "title": "Engineering Mechanics: Statics and Dynamics",
+      "authors": [
+        "R. C. Hibbeler"
+      ],
+      "edition": "14th",
+      "volume": null,
+      "publication_year": null,
+      "filename": "ENGINEERING MECHANICS STATICS R. C. HIBBELER.pdf",
+      "syllabus_status": "syllabus/reference candidate",
+      "metadata_evidence": "Title-page text partially extracted; verify whether PDF includes both Statics and Dynamics",
+      "rights_status": "review_required"
+    },
+    {
+      "id": "supp-mechanics-bedford-fowler",
+      "title": "Engineering Mechanics: Statics",
+      "authors": null,
+      "edition": "5th",
+      "volume": null,
+      "publication_year": null,
+      "filename": "Engineering Mechanics Statics 5th Edition Textbook.pdf",
+      "syllabus_status": "supplementary mechanics resource",
+      "metadata_evidence": "Filename only; title page not readable by text extraction, author unverified",
+      "rights_status": "review_required"
+    },
+    {
+      "id": "supp-meriam-statics",
+      "title": "Engineering Mechanics: Statics",
+      "authors": [
+        "J. L. Meriam",
+        "L. G. Kraige"
+      ],
+      "edition": null,
+      "volume": "Volume 1 — Statics",
+      "publication_year": null,
+      "filename": "ENGINEERING MECHANICS VOL1 STATICS J.L. MERIAM.pdf",
+      "syllabus_status": "syllabus/reference candidate",
+      "metadata_evidence": "Filename and document content; exact edition needs title page confirmation",
+      "rights_status": "review_required"
+    },
+    {
+      "id": "supp-meriam-dynamics",
+      "title": "Engineering Mechanics: Dynamics",
+      "authors": [
+        "J. L. Meriam",
+        "L. G. Kraige",
+        "J. N. Bolton"
+      ],
+      "edition": "8th",
+      "volume": "Volume 2 — Dynamics",
+      "publication_year": null,
+      "filename": "ENGINEERING MECHANICS VOLUME 2 DYNAMICS J. L. MERIAM  L. G. KRAIGE  J. N. BOLTON.pdf",
+      "syllabus_status": "syllabus/reference candidate",
+      "metadata_evidence": "Title page inspected",
+      "rights_status": "review_required"
+    },
+    {
+      "id": "supp-fundamentals-ee",
+      "title": "Fundamentals of Electrical Engineering I",
+      "authors": [
+        "Don Johnson"
+      ],
+      "edition": null,
+      "volume": "I",
+      "publication_year": null,
+      "filename": "Fundamentals_of_Electrical_Engineering_I_9648.pdf",
+      "syllabus_status": "supplementary electrical engineering",
+      "metadata_evidence": "Creative Commons Attribution-ShareAlike 4.0 notice inspected; verify complete attribution and exact source before public hosting",
+      "rights_status": "CC BY-SA 4.0 declared in uploaded PDF; attribution and ShareAlike terms required; binary deployment pending"
+    },
+    {
+      "id": "supp-electrical-catalogue",
+      "title": "Electrical and Electronics Engineering Catalogue 2017",
+      "authors": [
+        "Pearson India Education Services Private Limited"
+      ],
+      "edition": "2017 catalogue",
+      "volume": null,
+      "publication_year": 2017,
+      "filename": "ELECTRICAL AND ELECTRONICS ENGINEERING CATALOGUE 2017.pdf",
+      "syllabus_status": "publisher catalogue, not a textbook",
+      "metadata_evidence": "Cover page inspected",
+      "rights_status": "review_required"
+    },
+    {
+      "id": "supp-engineering-physics-aithal",
+      "title": "Textbook of Engineering Physics",
+      "authors": [
+        "P. S. Aithal",
+        "H. J. Ravindra"
+      ],
+      "edition": null,
+      "volume": null,
+      "publication_year": null,
+      "filename": "ENGINEERING PHYSICS P.S. Aithal H. J. Ravindra.pdf",
+      "syllabus_status": "supplementary physics resource",
+      "metadata_evidence": "Title-page heading extracted; edition/year not visible in extracted pages",
+      "rights_status": "review_required"
+    },
+    {
+      "id": "supp-beiser-modern-physics",
+      "title": "Concepts of Modern Physics",
+      "authors": [
+        "Arthur Beiser"
+      ],
+      "edition": "6th",
+      "volume": null,
+      "publication_year": 2003,
+      "filename": "Beiser_Concepts of Modern Physics_2003_MP.pdf",
+      "syllabus_status": "syllabus match/reference",
+      "metadata_evidence": "Title/copyright page inspected",
+      "rights_status": "review_required"
+    },
+    {
+      "id": "supp-dromey-computer",
+      "title": "How to Solve It by Computer",
+      "authors": [
+        "R. G. Dromey"
+      ],
+      "edition": null,
+      "volume": null,
+      "publication_year": null,
+      "filename": "how-to-solve-it-by-computer-r-g-dromey-for-unit-1.pdf",
+      "syllabus_status": "programming/problem-solving reference",
+      "metadata_evidence": "Filename only; text extraction of title page unavailable",
+      "rights_status": "review_required"
+    },
+    {
+      "id": "supp-sprankle-programming",
+      "title": "Problem Solving and Programming",
+      "authors": [
+        "Maureen Sprankle"
+      ],
+      "edition": null,
+      "volume": null,
+      "publication_year": null,
+      "filename": "PROBLEM SOLVING  AND PROGRAMMING Maureen Sprankle.pdf",
+      "syllabus_status": "programming/problem-solving reference",
+      "metadata_evidence": "Filename only; full title/edition need title-page confirmation",
+      "rights_status": "review_required"
+    },
+    {
+      "id": "supp-basics-electrical-electronics-candidate",
+      "title": "Basics of Electrical and Electronics Engineering",
+      "authors": null,
+      "edition": null,
+      "volume": null,
+      "publication_year": null,
+      "filename": "Basics-of-Electrical-and-Electronics-Engineering-min.pdf",
+      "syllabus_status": "uploaded-file candidate for ESEE1/ESBE1; exact course match unverified",
+      "metadata_evidence": "Filename only; title page not independently checked. The file inventory lists this as a candidate course match.",
+      "rights_status": "review_required"
+    }
+  ],
+  "excluded_or_separate": [
+    {
+      "filename": "Tentative-Syllabus-B.TECH-as-per-NEP.pdf",
+      "reason": "Syllabus document; tracked separately, not a book"
+    },
+    {
+      "filename": "JUTSYL.part1.rar and JUTSYL.part2.rar",
+      "reason": "Intentionally not extracted or audited per user's instruction"
+    },
+    {
+      "filename": "JUTSYL_PYQs(1).zip",
+      "reason": "Question-paper archive, not a book; not exhaustively enumerated in this catalogue"
+    }
+  ]
+}

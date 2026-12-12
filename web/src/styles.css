@@ -1,0 +1,560 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    14px Arial,
+    sans-serif;
+}
+.app {
+  --a: #2454bb;
+  --bg: #faf9f5;
+  --fg: #20262d;
+  --m: #626971;
+  --line: #dedfd9;
+  --card: #fffefa;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+}
+.dark {
+  --a: #9abcff;
+  --bg: #171c22;
+  --fg: #edf0f6;
+  --m: #acb5c2;
+  --line: #383f49;
+  --card: #202631;
+  color-scheme: dark;
+}
+button,
+input,
+select {
+  font: inherit;
+  background: none;
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+}
+a {
+  color: var(--a);
+  text-decoration: none;
+}
+button {
+  padding: 9px 0;
+}
+button:hover,
+.subject:hover,
+.resource:hover {
+  color: var(--a);
+}
+a:hover {
+  text-decoration: underline;
+}
+:focus-visible {
+  outline: 2px solid var(--a);
+  outline-offset: 3px;
+}
+svg {
+  flex: none;
+  vertical-align: middle;
+}
+main,
+nav {
+  width: min(90%, 940px);
+  margin: auto;
+}
+nav,
+.hero,
+.search,
+.bar,
+.tabs,
+.pickers,
+.exam,
+.segment,
+.heading,
+.row,
+.subject,
+.resource,
+.study,
+.bottom,
+.dates,
+.inline,
+.schedule {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.top {
+  border-bottom: 1px solid var(--line);
+}
+nav {
+  gap: 28px;
+  height: 73px;
+}
+nav button,
+.tabs button,
+.segment button {
+  font-size: 13px;
+  color: var(--m);
+}
+nav button {
+  height: 100%;
+}
+nav .logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -1.1px;
+  display: flex;
+  align-items: center;
+  color: var(--fg);
+  gap: 9px;
+  margin-right: 14px;
+}
+.logo svg,
+.hero svg,
+button[aria-pressed="true"],
+.resource svg,
+.inline,
+.bottom a,
+.study button {
+  color: var(--a);
+}
+nav [aria-pressed="true"],
+.tabs [aria-pressed="true"] {
+  font-weight: 600;
+  box-shadow: inset 0 -2px var(--a);
+}
+nav [aria-pressed="true"] {
+  color: var(--fg);
+}
+nav .theme {
+  margin-left: auto;
+  padding: 8px;
+}
+.hero,
+.bar,
+.exam,
+.bottom {
+  justify-content: space-between;
+}
+.hero {
+  padding: 39px 0 34px;
+}
+.hero svg {
+  width: 225px;
+  max-width: 32%;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  font:
+    normal 27px Georgia,
+    serif;
+  letter-spacing: -0.7px;
+}
+h1 {
+  font-size: clamp(37px, 5vw, 60px);
+  letter-spacing: -2.4px;
+  margin: 12px 0;
+}
+p,
+.hint,
+.bottom {
+  color: var(--m);
+  line-height: 1.6;
+}
+.eyebrow {
+  font-size: 10px;
+  color: var(--a);
+  letter-spacing: 1.7px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.search,
+select,
+.box,
+input[type="month"] {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 7px;
+  padding: 10px 12px;
+}
+.search {
+  height: 52px;
+  padding: 0 16px;
+  color: var(--m);
+  border-radius: 9px;
+  border-color: color-mix(in srgb, var(--line), var(--m) 15%);
+}
+.search:focus-within {
+  border-color: var(--a);
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  color: var(--fg);
+  outline: none;
+  cursor: text;
+}
+kbd {
+  border: 1px solid var(--line);
+  padding: 3px 7px;
+  border-radius: 4px;
+}
+.bar {
+  margin: 20px 0 26px;
+}
+.tabs {
+  gap: 25px;
+}
+.pickers,
+.dates,
+.study,
+.schedule {
+  gap: 10px;
+  color: var(--m);
+  font-size: 12px;
+}
+.pickers label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+select,
+.box,
+input[type="month"] {
+  font-size: 13px;
+  color: var(--fg);
+  max-width: 100%;
+}
+.pickers select {
+  color: var(--a);
+  font-weight: 600;
+}
+.exam,
+.study {
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.segment {
+  padding: 4px;
+  gap: 4px;
+  border-radius: 8px;
+  background: #8882;
+}
+.segment button {
+  padding: 10px 18px;
+  border-radius: 6px;
+}
+.segment [aria-pressed="true"] {
+  background: var(--card);
+  color: var(--a);
+  font-weight: 600;
+  box-shadow: 0 1px 3px #0001;
+}
+.heading {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.heading span,
+.heading a {
+  margin-left: auto;
+  font-size: 12px;
+}
+.heading span,
+small {
+  color: var(--m);
+}
+article,
+.resource {
+  border-bottom: 1px solid var(--line);
+}
+.subject,
+.resource {
+  width: 100%;
+  text-align: left;
+  color: var(--fg);
+  line-height: 1.45;
+  padding: 18px 3px;
+  overflow-wrap: anywhere;
+}
+.subject {
+  font-size: 15px;
+  font-weight: 600;
+  flex: 1;
+}
+.subject:hover,
+.resource:hover {
+  text-decoration: none;
+}
+.subject svg,
+.resource > *:last-child:not(:only-child) {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.subject svg {
+  color: var(--m);
+  width: 18px;
+}
+small {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.tile {
+  width: 47px;
+  height: 47px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font: 25px Georgia;
+  flex: none;
+}
+.dark .tile {
+  filter: brightness(1.8);
+}
+.mark {
+  padding: 10px 6px;
+  color: var(--m);
+}
+.inside {
+  padding: 0 16px 8px 66px;
+  background: color-mix(in srgb, var(--a) 2%, transparent);
+}
+.inside .resource {
+  font-size: 13px;
+  padding: 14px 0;
+}
+.inside .resource:last-child {
+  border: 0;
+}
+.inside .resource > small:last-child {
+  color: var(--a);
+}
+.inline,
+.schedule {
+  padding: 0 0 14px 66px;
+  font-size: 12px;
+}
+.inline button {
+  padding: 0 0 2px;
+  border-bottom: 1px solid;
+}
+.empty {
+  text-align: center;
+  padding: 42px 10px;
+  color: var(--m);
+}
+.hint {
+  padding: 16px 0 5px;
+  font-size: 12px;
+}
+.bottom {
+  font-size: 12px;
+  padding: 30px 0;
+  align-items: start;
+  flex-wrap: wrap;
+}
+.bottom details {
+  max-width: 530px;
+}
+summary {
+  cursor: pointer;
+  text-align: right;
+}
+.bottom p {
+  margin-top: 12px;
+}
+.reader-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: white;
+  border: 1px solid #ccd6e8;
+  font-size: 12px;
+  color: #213961;
+}
+.reader-theme-choice.selected {
+  color: white;
+}
+.pdf-reader-stage {
+  justify-content: safe center;
+}
+.pdf-page-canvas {
+  flex: none;
+}
+.pdf-reader-footer {
+  color: #405670;
+}
+@media (max-width: 650px) {
+  nav {
+    gap: 15px;
+    height: 64px;
+  }
+  nav .logo {
+    font-size: 19px;
+    margin: 0;
+    gap: 5px;
+  }
+  nav .logo svg {
+    width: 21px;
+  }
+  nav .theme {
+    padding: 4px;
+  }
+  nav button {
+    font-size: 12px;
+  }
+  .hero {
+    padding: 31px 0 27px;
+    gap: 8px;
+  }
+  .hero p {
+    font-size: 13px;
+  }
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  h1 {
+    letter-spacing: -1.5px;
+  }
+  .hero svg {
+    max-width: 29%;
+  }
+  .bar {
+    flex-direction: column;
+    align-items: stretch;
+    margin: 15px 0 20px;
+    gap: 10px;
+  }
+  .pickers {
+    order: -1;
+    justify-content: space-between;
+  }
+  .tabs {
+    gap: 24px;
+  }
+  .subject {
+    gap: 11px;
+    font-size: 14px;
+    padding: 16px 0;
+  }
+  .tile {
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+  }
+  .row,
+  .resource,
+  .search {
+    gap: 10px;
+  }
+  .subject small {
+    font-size: 11px;
+  }
+  .search input {
+    font-size: 13px;
+  }
+  kbd {
+    display: none;
+  }
+  h2 {
+    font-size: 23px;
+  }
+  .exam {
+    gap: 10px;
+  }
+  .dates {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .segment button {
+    padding: 9px 14px;
+  }
+  .inside {
+    padding: 0 10px 6px;
+  }
+  .inline,
+  .schedule {
+    padding-left: 51px;
+  }
+  .resource > small:last-child {
+    max-width: 80px;
+    text-align: right;
+  }
+  .resource {
+    font-size: 13px;
+  }
+  .bottom details[open] {
+    width: 100%;
+  }
+  .bottom details[open] summary {
+    text-align: left;
+  }
+  .reader-tool {
+    padding: 6px;
+    font-size: 11px;
+  }
+  .pdf-reader-controls {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 375px) {
+  nav {
+    gap: 9px;
+  }
+  .logo svg {
+    display: none;
+  }
+  .subject > svg {
+    display: none;
+  }
+}
+
+.calendar {
+  margin-bottom: 40px;
+}
+.calendar a,
+.hint a {
+  color: var(--a);
+}
+.calendar dl {
+  margin: 0 0 14px;
+}
+.calendar dl div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 20px;
+  padding: 13px 0;
+  line-height: 1.5;
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.calendar dd {
+  margin: 0;
+}
+.calendar dt {
+  color: var(--m);
+}
+.calendar small {
+  line-height: 1.5;
+}
+.archive-label {
+  margin: 26px 0 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--m);
+  font-size: 13px;
+  font-weight: 500;
+}

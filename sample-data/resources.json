@@ -1,0 +1,16 @@
+{
+  "notice": "Demo scaffold only. These records are placeholders and are not official JUT documents.",
+  "resources": [
+    {
+      "id": "demo-syllabus-catalogue",
+      "title": "Official syllabus catalogue",
+      "type": "syllabus",
+      "description": "Placeholder for a verified official syllabus index.",
+      "rightsStatus": "review_required",
+      "verificationStatus": "unverified",
+      "sourceUrl": null,
+      "externalUrl": null,
+      "storageKey": null
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+name: Web build
+on:
+  push:
+    paths:
+      - "web/**"
+      - ".github/workflows/web-build.yml"
+      - "data/seed/**"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "web/**"
+      - ".github/workflows/web-build.yml"
+      - "data/seed/**"
+concurrency:
+  group: jutsyl-web-build-v2-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          lfs: true
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Install Chromium for browser tests
+        run: npx playwright install chromium
+      - name: Run browser regression tests
+        run: npm run test:e2e
+      - name: Upload Playwright diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jutsyl-playwright-results
+          path: web/test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Upload production website artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jutsyl-web-dist
+          path: web/dist/
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,380 @@
+import workerURL from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+import { useEffect, useRef, useState } from "react";
+import {
+  BookOpen,
+  FileText,
+  X,
+  ZoomIn,
+  ZoomOut,
+  ChevronLeft,
+  ChevronRight as PageNext,
+  Download,
+  Maximize2,
+  Minimize2,
+} from "lucide-react";
+import * as pdfjsLib from "pdfjs-dist";
+import type { PDFDocumentProxy } from "pdfjs-dist";
+pdfjsLib.GlobalWorkerOptions.workerSrc = workerURL;
+export default function Reader({
+  url,
+  title,
+  initialPage,
+  onClose,
+}: {
+  initialPage: number;
+  url: string;
+  title: string;
+  onClose: () => void;
+}) {
+  const canvasRef = useState<HTMLCanvasElement | null>(null);
+  const [pdf, setPdf] = useState<PDFDocumentProxy | null>(null);
+  const [page, setPage] = useState(1);
+  const [pageCount, setPageCount] = useState(0);
+  const [zoom, setZoom] = useState(
+    Math.max(0.4, Math.min(1.25, (window.innerWidth - 38) / 600)),
+  );
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [readerTheme, setReaderTheme] = useState<"light" | "sepia" | "dark">(
+    "light",
+  );
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const readerRef = useRef<HTMLElement | null>(null);
+  const canvasElement = canvasRef[0];
+  const setCanvasElement = canvasRef[1] as (
+    node: HTMLCanvasElement | null,
+  ) => void;
+
+  useEffect(() => {
+    const handleFullscreenChange = () =>
+      setIsFullscreen(document.fullscreenElement === readerRef.current);
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+    return () =>
+      document.removeEventListener("fullscreenchange", handleFullscreenChange);
+  }, []);
+
+  useEffect(() => {
+    const dialog = readerRef.current;
+    if (!dialog) return;
+    const previousOverflow = document.body.style.overflow;
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    document.body.style.overflow = "hidden";
+    const getFocusable = () =>
+      Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => element.getAttribute("aria-hidden") !== "true");
+    const focusables = getFocusable();
+    (focusables[0] ?? dialog).focus();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const items = getFocusable();
+      if (!items.length) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (
+        event.shiftKey &&
+        (document.activeElement === first ||
+          !dialog.contains(document.activeElement) ||
+          !items.includes(document.activeElement as HTMLElement))
+      ) {
+        event.preventDefault();
+        last.focus();
+      } else if (
+        !event.shiftKey &&
+        (document.activeElement === last ||
+          !dialog.contains(document.activeElement) ||
+          !items.includes(document.activeElement as HTMLElement))
+      ) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      if (previouslyFocused?.isConnected)
+        previouslyFocused.focus({ preventScroll: true });
+    };
+  }, [onClose]);
+
+  const toggleFullscreen = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await readerRef.current?.requestFullscreen();
+    } catch {
+      /* Fullscreen can be unavailable in some embedded browsers. */
+    }
+  };
+
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    setError("");
+    setPdf(null);
+    setPage(initialPage);
+    setPageCount(0);
+    const sourceUrl = url.includes("drive.google.com/file/d/")
+      ? "https://drive.google.com/uc?export=download&id=" +
+        (url.match(/\/d\/([^/]+)/)?.[1] ?? "")
+      : url;
+    const task = pdfjsLib.getDocument({
+      url: sourceUrl,
+      withCredentials: false,
+    });
+    task.promise
+      .then((doc) => {
+        if (cancelled) {
+          void doc.destroy();
+          return;
+        }
+        setPdf(doc);
+        setPageCount(doc.numPages);
+        setPage(initialPage);
+        setLoading(false);
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setLoading(false);
+          setError(
+            err instanceof Error
+              ? err.message
+              : "The PDF could not be loaded. The source may block cross-origin reading.",
+          );
+        }
+      });
+    return () => {
+      cancelled = true;
+      void task.destroy();
+    };
+  }, [url, initialPage]);
+
+  useEffect(() => {
+    if (!pdf || !canvasElement) return;
+    let cancelled = false;
+    let renderTask: { cancel: () => void; promise: Promise<unknown> } | null =
+      null;
+    pdf
+      .getPage(page)
+      .then((pdfPage) => {
+        if (cancelled) return;
+        const viewport = pdfPage.getViewport({ scale: zoom });
+        const canvas = canvasElement;
+        const context = canvas.getContext("2d");
+        if (!context) return;
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        renderTask = pdfPage.render({ canvasContext: context, viewport });
+        return renderTask.promise.catch((err) => {
+          if (!cancelled && err?.name !== "RenderingCancelledException")
+            setError(
+              err instanceof Error
+                ? err.message
+                : "Unable to render this page.",
+            );
+        });
+      })
+      .catch((err) => {
+        if (!cancelled) setError(String(err));
+      });
+    return () => {
+      cancelled = true;
+      renderTask?.cancel();
+    };
+  }, [pdf, page, zoom, canvasElement]);
+
+  const usingDriveFallback = Boolean(
+    error && url.includes("drive.google.com/file/d/"),
+  );
+
+  return (
+    <div className="reader-backdrop" role="presentation" onClick={onClose}>
+      <section
+        ref={readerRef}
+        className={
+          "pdf-reader" + (isFullscreen ? " pdf-reader-fullscreen" : "")
+        }
+        role="dialog"
+        aria-modal="true"
+        aria-label={"JUTSYL PDF reader: " + title}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <header className="pdf-reader-toolbar">
+          <div className="pdf-reader-title">
+            <BookOpen size={19} />
+            <div>
+              <strong>JUTSYL Reader</strong>
+              <span>{title}</span>
+            </div>
+          </div>
+          <div className="pdf-reader-controls">
+            <div className="reader-theme-tools" aria-label="Reader background">
+              <button
+                className={
+                  "reader-tool reader-theme-choice" +
+                  (readerTheme === "light" ? " selected" : "")
+                }
+                onClick={() => setReaderTheme("light")}
+                title="Light background"
+              >
+                Light
+              </button>
+              <button
+                className={
+                  "reader-tool reader-theme-choice" +
+                  (readerTheme === "sepia" ? " selected" : "")
+                }
+                onClick={() => setReaderTheme("sepia")}
+                title="Sepia background"
+              >
+                Sepia
+              </button>
+              <button
+                className={
+                  "reader-tool reader-theme-choice" +
+                  (readerTheme === "dark" ? " selected" : "")
+                }
+                onClick={() => setReaderTheme("dark")}
+                title="Dark background"
+              >
+                Dark
+              </button>
+            </div>
+            {!usingDriveFallback && (
+              <>
+                <button
+                  className="reader-tool"
+                  onClick={() =>
+                    setZoom((z) => Math.max(0.5, +(z - 0.15).toFixed(2)))
+                  }
+                  aria-label="Zoom out"
+                >
+                  <ZoomOut size={17} />
+                </button>
+                <span className="zoom-label">{Math.round(zoom * 100)}%</span>
+                <button
+                  className="reader-tool"
+                  onClick={() =>
+                    setZoom((z) => Math.min(2.5, +(z + 0.15).toFixed(2)))
+                  }
+                  aria-label="Zoom in"
+                >
+                  <ZoomIn size={17} />
+                </button>
+              </>
+            )}
+            <button
+              className="reader-tool"
+              onClick={toggleFullscreen}
+              title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
+            >
+              {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}{" "}
+              {isFullscreen ? "Exit" : "Fullscreen"}
+            </button>
+            <a
+              className="reader-tool"
+              href={url + "#page=" + page}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Download size={16} /> Source
+            </a>
+            <button className="reader-tool" onClick={onClose}>
+              <X size={18} /> Close
+            </button>
+          </div>
+        </header>
+        {!usingDriveFallback && (
+          <div className="pdf-reader-pagebar">
+            <button
+              className="reader-tool"
+              disabled={page <= 1}
+              onClick={() => setPage((p) => p - 1)}
+            >
+              <ChevronLeft size={16} /> Previous
+            </button>
+            <span>
+              {pageCount
+                ? "Page " + page + " of " + pageCount
+                : "Loading pages…"}
+            </span>
+            <button
+              className="reader-tool"
+              disabled={!pageCount || page >= pageCount}
+              onClick={() => setPage((p) => p + 1)}
+            >
+              Next <PageNext size={16} />
+            </button>
+          </div>
+        )}
+        <div className={"pdf-reader-stage reader-theme-" + readerTheme}>
+          {loading ? (
+            <div className="reader-message">Loading PDF…</div>
+          ) : error ? (
+            url.includes("drive.google.com/file/d/") ? (
+              <div className="reader-drive-fallback">
+                <div className="reader-drive-notice">
+                  <strong>Using Google Drive embedded preview</strong>
+                  <span>
+                    Direct PDF loading was blocked, so the document is displayed
+                    through Google Drive.
+                  </span>
+                </div>
+                <iframe
+                  title={"PDF preview: " + title}
+                  src={url}
+                  className="reader-drive-frame"
+                  allow="autoplay"
+                />
+              </div>
+            ) : (
+              <div className="reader-error">
+                <FileText size={28} />
+                <strong>Could not load this PDF</strong>
+                <p>{error}</p>
+                <a
+                  className="filter active-filter"
+                  href={url + "#page=" + page}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Open source
+                </a>
+              </div>
+            )
+          ) : (
+            <canvas
+              ref={setCanvasElement}
+              className="pdf-page-canvas"
+              aria-label={"Page " + page}
+            />
+          )}
+        </div>
+        <footer className="pdf-reader-footer">
+          <span>
+            {url.startsWith("./resources/")
+              ? "Rendered by PDF.js · JUTSYL"
+              : "Rendered by PDF.js · Opened source document"}
+          </span>
+          <button className="reader-tool" onClick={onClose}>
+            Back to library
+          </button>
+        </footer>
+      </section>
+    </div>
+  );
+}

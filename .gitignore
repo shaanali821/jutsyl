@@ -1,0 +1,32 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.idea/
+.gradle/
+build/
+local.properties
+.DS_Store
+*.jks
+*.keystore
+
+# Local credentials and signing material
+*.p12
+*.pfx
+*.pem
+*.key
+key.properties
+.android/
+
+# Generated web and Android files
+*.tsbuildinfo
+playwright-report/
+test-results/
+coverage/
+.cxx/
+.externalNativeBuild/
+*.apk
+*.aab
+*.log
+Thumbs.db

@@ -1,0 +1,171 @@
+{
+  "batch": "Book batches 1–2 — updated 23 October 2026",
+  "note": "Credits for the first 18-book batch plus six additional books (24 credit records total). Attribution details are taken from the supplied files' title pages and front matter where visible. The credits section is separate from file-import status; PDFs appear as available only when the local resource manifest points to a file actually included in the website build.",
+  "credits": [
+    {
+      "id": "hibbeler-statics",
+      "title": "Engineering Mechanics: Statics",
+      "author": "R. C. Hibbeler",
+      "edition": "14th edition",
+      "publisher": "Pearson Prentice Hall"
+    },
+    {
+      "id": "meriam-statics",
+      "title": "Engineering Mechanics: Statics (SI Version)",
+      "author": "J. L. Meriam, L. G. Kraige, J. N. Bolton",
+      "publisher": "Wiley"
+    },
+    {
+      "id": "meriam-dynamics",
+      "title": "Engineering Mechanics: Dynamics",
+      "author": "J. L. Meriam, L. G. Kraige, J. N. Bolton",
+      "edition": "8th edition",
+      "publisher": "Wiley"
+    },
+    {
+      "id": "aithal-physics",
+      "title": "Textbook of Engineering Physics",
+      "author": "P. S. Aithal and H. J. Ravindra",
+      "edition": "2011",
+      "publisher": "Acme Learning"
+    },
+    {
+      "id": "don-johnson-ee",
+      "title": "Fundamentals of Electrical Engineering I",
+      "author": "Don Johnson",
+      "publisher": "Open Textbooks for Hong Kong",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "strang-linear",
+      "title": "Linear Algebra and Its Applications",
+      "author": "Gilbert Strang",
+      "edition": "4th edition"
+    },
+    {
+      "id": "griffiths-quantum",
+      "title": "Introduction to Quantum Mechanics",
+      "author": "David J. Griffiths"
+    },
+    {
+      "id": "dromey",
+      "title": "How to Solve It by Computer",
+      "author": "R. G. Dromey",
+      "publisher": "Prentice-Hall International"
+    },
+    {
+      "id": "few-dashboard",
+      "title": "Information Dashboard Design",
+      "author": "Stephen Few",
+      "edition": "1st edition",
+      "publisher": "O’Reilly Media"
+    },
+    {
+      "id": "kittel-solid-state",
+      "title": "Introduction to Solid State Physics",
+      "author": "Charles Kittel",
+      "edition": "8th edition",
+      "publisher": "John Wiley & Sons"
+    },
+    {
+      "id": "kreyszig-math",
+      "title": "Advanced Engineering Mathematics",
+      "author": "Erwin Kreyszig",
+      "edition": "10th edition"
+    },
+    {
+      "id": "beiser-modern",
+      "title": "Concepts of Modern Physics",
+      "author": "Arthur Beiser",
+      "edition": "6th edition",
+      "publisher": "McGraw-Hill"
+    },
+    {
+      "id": "data-preprocessing",
+      "title": "Data Preprocessing",
+      "author": "Original author/source not identified",
+      "note": "The uploaded document appears to be a chapter or extract."
+    },
+    {
+      "id": "telea-data-vis",
+      "title": "Data Visualization: Principles and Practice",
+      "author": "Alexandru C. Telea",
+      "edition": "2nd edition",
+      "publisher": "CRC Press / Taylor & Francis"
+    },
+    {
+      "id": "pearson-catalogue",
+      "title": "Electrical and Electronics Engineering Catalogue 2017",
+      "author": "Pearson India Education Services Private Limited",
+      "note": "Publisher catalogue, not a textbook."
+    },
+    {
+      "id": "anton-linear",
+      "title": "Elementary Linear Algebra: Applications Version",
+      "author": "Howard Anton and Chris Rorres",
+      "edition": "10th edition",
+      "publisher": "John Wiley & Sons"
+    },
+    {
+      "id": "hibbeler-dynamics",
+      "title": "Engineering Mechanics: Dynamics (SI Units)",
+      "author": "R. C. Hibbeler",
+      "edition": "14th edition",
+      "publisher": "Pearson"
+    },
+    {
+      "id": "bedford-fowler-statics",
+      "title": "Engineering Mechanics: Statics",
+      "author": "Bedford and Fowler",
+      "edition": "5th edition"
+    },
+    {
+      "id": "healy-data-visualization",
+      "title": "Data Visualization: A Practical Introduction",
+      "author": "Kieran Healy",
+      "edition": "2019",
+      "publisher": "Princeton University Press",
+      "note": "Title and copyright details verified from front matter; © 2019 Princeton University Press."
+    },
+    {
+      "id": "lang-linear-algebra",
+      "title": "Linear Algebra",
+      "author": "Serge Lang",
+      "edition": "3rd edition · corrected printing 2004",
+      "publisher": "Springer-Verlag New York",
+      "note": "Title page and copyright page reviewed; 1987 copyright notice says the work may not be copied without written permission."
+    },
+    {
+      "id": "sprankle-programming",
+      "title": "Problem Solving and Programming Concepts",
+      "author": "Maureen Sprankle and Jim Hubbard",
+      "edition": "9th edition · International Edition",
+      "publisher": "Pearson Education Limited",
+      "note": "Front matter identifies the ninth edition and includes a 2012 publisher copyright notice."
+    },
+    {
+      "id": "thareja-python-programming",
+      "title": "Python Programming Using Problem Solving Approach",
+      "author": "Reema Thareja",
+      "publisher": "Oxford University Press",
+      "note": "The supplied scan's cover and contents identify the title and author; detailed edition/year metadata should be checked from the original title page."
+    },
+    {
+      "id": "streetman-solid-state",
+      "title": "Solid State Electronic Devices",
+      "author": "Ben G. Streetman and Sanjay Kumar Banerjee",
+      "edition": "7th edition · Global Edition",
+      "publisher": "Pearson Education Limited",
+      "note": "Front matter identifies the seventh Global Edition and states © Pearson Education Limited 2016."
+    },
+    {
+      "id": "thyagarajan-ghatak-lasers",
+      "title": "Lasers: Fundamentals and Applications",
+      "author": "K. Thyagarajan and Ajoy Ghatak",
+      "edition": "2nd edition",
+      "publisher": "Springer Science+Business Media",
+      "note": "Title and copyright pages identify the second edition and © Springer Science+Business Media, LLC 1981, 2010."
+    }
+  ]
+}

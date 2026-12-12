@@ -1,0 +1,773 @@
+{
+  "dataset": "JUTSYL First-Year Syllabus-to-Book Match",
+  "source_syllabus": "Tentative-Syllabus-B.TECH-as-per-NEP.pdf",
+  "university": "Jharkhand University of Technology, Ranchi",
+  "session": "2023-2024",
+  "source_pages": "Course entries and recommended books transcribed from the user-provided 74-page tentative/revised syllabus. Verify against the latest official syllabus before presenting as current.",
+  "status": "syllabus_matched_archive_inventory_pending",
+  "matching_policy": {
+    "syllabus_match": "A book is listed only when its title appears in the provided syllabus section for the course.",
+    "uploaded_file_status": "No archive entry is marked verified_present without a direct archive file listing or title-page inspection.",
+    "copyright": "Do not redistribute copyrighted book PDFs publicly without permission or an applicable open licence. Store bibliographic metadata and authorized links."
+  },
+  "courses": [
+    {
+      "course_code": "BSM01",
+      "course_title": "Engineering Mathematics I",
+      "semester": 1,
+      "textbooks": [
+        {
+          "title": "Advanced Engineering Mathematics",
+          "author": "Erwin Kreyszig",
+          "edition": "10th",
+          "publisher": "Wiley Eastern Ltd.",
+          "uploaded_file_status": "verified_present_in_conversation_files",
+          "matched_upload_filename": "advanced-engineering-mathematics_by-erwin-kreyszig-__10th_edition-1.pdf"
+        }
+      ],
+      "reference_books": [
+        {
+          "title": "Linear Algebra",
+          "author": "Serge Lang",
+          "edition": "3rd",
+          "publisher": "Springer",
+          "uploaded_file_status": "verified_present_in_conversation_files",
+          "matched_upload_filename": "Lang-linear-algebra.pdf"
+        },
+        {
+          "title": "Linear Algebra and Its Applications",
+          "author": "Gilbert Strang",
+          "edition": "4th",
+          "publisher": "Cengage Learning",
+          "uploaded_file_status": "verified_present_in_conversation_files",
+          "matched_upload_filename": "Gilbert_Strang_Linear_Algebra_and_Its_Applicatio_230928_225121.pdf"
+        },
+        {
+          "title": "Elementary Linear Algebra",
+          "authors": [
+            "Howard Anton",
+            "Chris Rorres"
+          ],
+          "edition": "10th",
+          "publisher": "John Wiley & Sons",
+          "uploaded_file_status": "verified_present_in_conversation_files",
+          "matched_upload_filename": "elementary_linear_algebra_10th_edition.pdf"
+        },
+        {
+          "title": "Calculus for Scientists and Engineers",
+          "author": "K. D. Joshi",
+          "publisher": "CRC Press",
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "A Course in Calculus and Real Analysis",
+          "authors": [
+            "Sudhir Ghorpade",
+            "Balmohan Limaye"
+          ],
+          "edition": "1st",
+          "publisher": "Springer-Verlag New York",
+          "uploaded_file_status": "not_file_verified"
+        }
+      ]
+    },
+    {
+      "course_code": "BSP01",
+      "course_title": "Engineering Physics",
+      "semester": 1,
+      "syllabus_book_list_label": "Textbooks/references as presented in the syllabus section",
+      "books": [
+        {
+          "title": "Introduction to Quantum Mechanics",
+          "author": "David J. Griffiths",
+          "uploaded_file_status": "verified_present_in_conversation_files",
+          "matched_upload_filename": "Griffiths - Introduction to quantum mechanics.pdf"
+        },
+        {
+          "title": "A Textbook of Engineering Physics",
+          "authors": [
+            "Avadhanulu",
+            "Kshirsagar"
+          ],
+          "publisher": "S. Chand",
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "Concepts of Modern Physics",
+          "author": "Arthur Beiser",
+          "publisher": "Tata McGraw-Hill",
+          "uploaded_file_status": "verified_present_in_conversation_files",
+          "matched_upload_filename": "Beiser_Concepts of Modern Physics_2003_MP.pdf"
+        },
+        {
+          "title": "Introduction to Solid State Physics",
+          "author": "Charles Kittel",
+          "publisher": "Wiley",
+          "uploaded_file_status": "verified_present_in_conversation_files",
+          "matched_upload_filename": "Introduction to SOLID STATE CHARLES kittel.pdf"
+        },
+        {
+          "title": "Solid State Physics",
+          "author": "S. O. Pillai",
+          "publisher": "New Age International",
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "Solid State Electronic Devices",
+          "authors": [
+            "Ben G. Streetman",
+            "Sanjay Banerjee"
+          ],
+          "publisher": "Pearson Prentice Hall",
+          "uploaded_file_status": "verified_present_in_conversation_files",
+          "matched_upload_filename": "Solid State Electronic Devices Ben G. Streetman  Sanjay Kumar Banerjee.pdf"
+        },
+        {
+          "title": "Lasers: Theory and Applications",
+          "authors": [
+            "K. Thyagarajan",
+            "A. K. Ghatak"
+          ],
+          "publisher": "Macmillan India",
+          "uploaded_file_status": "verified_present_in_conversation_files",
+          "matched_upload_filename": "thyagarajan-ghatak_lasers_fundamentals-and-practices.pdf"
+        }
+      ],
+      "review_note": "The source syllabus extraction also mentions Mechanical Vibrations: Theory and Applications by Francis S. Tse, Ivan E. Morse and Rolland T. Hinkle in the physics references; confirm its placement in the original PDF before final catalogue publication."
+    },
+    {
+      "course_code": "ESEE1",
+      "course_title": "Basics of Electrical Engineering",
+      "semester": 1,
+      "textbooks": [
+        {
+          "title": "Basic Electrical Engineering",
+          "author": "D. C. Kulshreshtha",
+          "edition": "2nd",
+          "publisher": "McGraw Hill",
+          "year": 2019,
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "Basic Electrical Engineering",
+          "authors": [
+            "D. P. Kothari",
+            "I. J. Nagrath"
+          ],
+          "edition": "4th",
+          "publisher": "Tata McGraw Hill",
+          "year": 2019,
+          "uploaded_file_status": "not_file_verified"
+        }
+      ],
+      "reference_books": [
+        {
+          "title": "Electrical Engineering Fundamentals",
+          "author": "Vincent Del Toro",
+          "edition": "2nd",
+          "publisher": "Prentice Hall India",
+          "year": 2015,
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "Fundamentals of Electrical Engineering",
+          "author": "L. S. Bobrow",
+          "edition": "2nd",
+          "publisher": "Oxford University Press",
+          "year": 2003,
+          "uploaded_file_status": "verified_present_in_conversation_files",
+          "matched_upload_filename": "Fundamentals_of_Electrical_Engineering_I_9648.pdf"
+        }
+      ],
+      "source_note": "The syllabus text also contains the label ESEP1 for the laboratory section; ESEE1 is the theory course code on the syllabus page."
+    },
+    {
+      "course_code": "ESEM1",
+      "course_title": "Engineering Mechanics",
+      "semester": 1,
+      "textbooks": [
+        {
+          "title": "Engineering Mechanics - Statics",
+          "author": "R. C. Hibbeler",
+          "edition": "14th",
+          "publisher": "Prentice Hall",
+          "uploaded_file_status": "verified_present_in_conversation_files",
+          "matched_upload_filename": "ENGINEERING MECHANICS STATICS R. C. HIBBELER.pdf",
+          "note": "Matched to the individually listed Hibbeler Statics PDF by filename; confirm title page and edition before treating the match as fully verified."
+        },
+        {
+          "title": "Engineering Mechanics - Dynamics",
+          "author": "R. C. Hibbeler",
+          "edition": "14th",
+          "publisher": "Prentice Hall",
+          "uploaded_file_status": "verified_present_in_conversation_files",
+          "matched_upload_filename": "ENGINEERING MECHANICS DYNAMICS R. C. Hibbeler.pdf",
+          "note": "Matched to the individually listed Hibbeler Dynamics PDF by filename; confirm title page and edition before treating the match as fully verified."
+        },
+        {
+          "title": "Vector Mechanics for Engineers: Statics and Dynamics",
+          "authors": [
+            "F. P. Beer",
+            "E. R. Johnston et al."
+          ],
+          "edition": "12th",
+          "publisher": "McGraw-Hill",
+          "uploaded_file_status": "not_file_verified"
+        }
+      ],
+      "reference_books": [
+        {
+          "title": "Engineering Mechanics - Statics",
+          "authors": [
+            "J. L. Meriam",
+            "L. G. Kraige"
+          ],
+          "edition": "8th",
+          "publisher": "John Wiley and Sons",
+          "uploaded_file_status": "verified_present_in_conversation_files",
+          "matched_upload_filename": "ENGINEERING MECHANICS VOL1 STATICS J.L. MERIAM.pdf"
+        },
+        {
+          "title": "Engineering Mechanics - Dynamics",
+          "authors": [
+            "J. L. Meriam",
+            "L. G. Kraige"
+          ],
+          "edition": "8th",
+          "publisher": "John Wiley and Sons",
+          "uploaded_file_status": "verified_present_in_conversation_files",
+          "matched_upload_filename": "ENGINEERING MECHANICS VOLUME 2 DYNAMICS J. L. MERIAM  L. G. KRAIGE  J. N. BOLTON.pdf"
+        },
+        {
+          "title": "Engineering Mechanics: Statics and Dynamics",
+          "authors": [
+            "Bedford",
+            "W. Fowler"
+          ],
+          "publisher": "Pearson Publications",
+          "uploaded_file_status": "mentioned_in_prior_conversation_not_file_verified"
+        }
+      ]
+    },
+    {
+      "course_code": "ESPP1",
+      "course_title": "Programming for Problem Solving",
+      "semester": 1,
+      "textbooks": [
+        {
+          "title": "How to Solve It by Computer",
+          "author": "R. G. Dromey",
+          "publisher": "Pearson Education",
+          "isbn": "0-13-433995-9",
+          "uploaded_file_status": "verified_present_in_conversation_files",
+          "matched_upload_filename": "how-to-solve-it-by-computer-r-g-dromey-for-unit-1.pdf"
+        },
+        {
+          "title": "Problem Solving and Programming Concepts",
+          "author": "Maureen Sprankle",
+          "publisher": "Pearson Education",
+          "isbn": "978-81-317-0711-1",
+          "uploaded_file_status": "verified_present_in_conversation_files",
+          "matched_upload_filename": "PROBLEM SOLVING  AND PROGRAMMING Maureen Sprankle.pdf"
+        }
+      ],
+      "reference_books": [],
+      "note": "The syllabus search snippet ended immediately after the Reference Books heading; no reference titles have been added without source text."
+    },
+    {
+      "course_code": "HSM01",
+      "course_title": "Indian Knowledge System",
+      "semester": 1,
+      "textbooks": [],
+      "reference_books": [],
+      "uploaded_file_status": "no_book_titles_added",
+      "note": "A complete recommended-book list was not retrieved from the source snippets used for this import. Do not infer titles from general knowledge."
+    },
+    {
+      "course_code": "VSC01",
+      "course_title": "Data Visualization and Pre-processing",
+      "semester": 1,
+      "textbooks": [
+        {
+          "title": "Data Visualization: A Practical Introduction",
+          "author": "Kieran Healy",
+          "publisher": "Princeton University Press",
+          "year": 2018,
+          "uploaded_file_status": "verified_present_in_conversation_files",
+          "matched_upload_filename": "Kieran-Healy-Data-Visualization_-A-Practical-Introduction-Princeton-University-Press-2019.pdf"
+        },
+        {
+          "title": "Data Visualization: Using Power BI, Orange and Excel",
+          "author": "Shirshendu Roy",
+          "publisher": "Notion Press",
+          "year": 2021,
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "Data Pre-processing: Enhancing Data for Analysis — The Art of Pre-processing",
+          "author": "Daniel Garfield",
+          "year": 2023,
+          "uploaded_file_status": "verified_present_in_conversation_files",
+          "matched_upload_filename": "Data Preprocessing.pdf"
+        }
+      ],
+      "reference_books": [
+        {
+          "title": "Foundations of Data Visualization",
+          "authors": [
+            "Min Chen",
+            "Helwig Hauser",
+            "Penny Rheingans",
+            "Gerik Scheuermann"
+          ],
+          "publisher": "Springer",
+          "year": 2020,
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "Data Visualization: A Handbook for Data Driven Design",
+          "author": "Andy Kirk",
+          "publisher": "SAGE",
+          "year": 2019,
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "Data Visualization: Principles and Practice",
+          "author": "Alexandru C. Telea",
+          "edition": "2nd",
+          "publisher": "CRC Press",
+          "year": 2014,
+          "isbn": "978-1-4665-8526-3",
+          "uploaded_file_status": "verified_present_in_conversation_files",
+          "matched_upload_filename": "Data Visualization Principles and Practice Alexandru Telea SECOND EDITION.pdf"
+        },
+        {
+          "title": "Information Dashboard Design: Displaying Data for At-a-Glance Monitoring",
+          "author": "Stephen Few",
+          "edition": "2nd",
+          "publisher": "Analytics Press",
+          "year": 2013,
+          "uploaded_file_status": "verified_present_in_conversation_files",
+          "matched_upload_filename": "Information Dashboard Design BY STEPHEN FEW.pdf"
+        },
+        {
+          "title": "Visualizing Data: Exploring and Explaining Data with the Processing Environment",
+          "author": "Ben Fry",
+          "publisher": "O'Reilly",
+          "year": 2008,
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "Introduction to Data Mining",
+          "authors": [
+            "Pang-Ning Tan",
+            "Michael Steinbach",
+            "Vipin Kumar"
+          ],
+          "edition": "2nd",
+          "publisher": "Pearson Addison-Wesley",
+          "uploaded_file_status": "not_file_verified"
+        }
+      ],
+      "other_upload_candidate": {
+        "title": "Data Preprocessing — Chapter 3",
+        "full_book_title_and_author": "unconfirmed",
+        "uploaded_file_status": "mentioned_in_prior_batch_summary_not_file_verified"
+      }
+    },
+    {
+      "course_code": "BSM02",
+      "course_title": "Engineering Mathematics II",
+      "semester": 2,
+      "textbooks": [
+        {
+          "title": "Advanced Engineering Mathematics",
+          "author": "Erwin Kreyszig",
+          "edition": "10th",
+          "publisher": "Wiley Eastern Ltd.",
+          "uploaded_file_status": "not_file_verified"
+        }
+      ],
+      "reference_books": [],
+      "note": "Only the prescribed textbook was available in the retrieved seed extraction; add references after reviewing the complete source section."
+    },
+    {
+      "course_code": "BSC02",
+      "course_title": "Engineering Chemistry",
+      "semester": 2,
+      "recommended_books": [
+        {
+          "title": "Instrumental Methods of Chemical Analysis",
+          "authors": [
+            "Willard",
+            "Dean",
+            "Merrittee"
+          ],
+          "publisher": "Tata McGraw Hill Limited",
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "Instrumental Methods of Chemical Analysis",
+          "author": "Gurdeep R. Chatwal",
+          "publisher": "Himalaya Publishing House",
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "A Textbook of Engineering Chemistry",
+          "authors": [
+            "Jain",
+            "Jain"
+          ],
+          "publisher": "Dhanpat Rai Publication",
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "A Textbook of Engineering Chemistry",
+          "author": "S. S. Dara",
+          "publisher": "S. Chand",
+          "edition_note": "2010 edition",
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "A Textbook of Engineering Chemistry",
+          "author": "Shashi Chawla",
+          "publisher": "Dhanpat Rai Publication",
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "Battery Technologies: Materials and Components",
+          "author": "Jianmin Ma",
+          "publisher": "Wiley",
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "Introduction to Nanotechnology",
+          "authors": [
+            "Charles P. Poole",
+            "Frank J. Owens"
+          ],
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "Fuel Cells",
+          "authors": [
+            "Shripad Revankar",
+            "Pradeep Majumdar"
+          ],
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "Fuel Cell Fundamentals",
+          "authors": [
+            "Ryan O’Hayre",
+            "Suk-Won Cha"
+          ],
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "Recent Trends in Fuel Cell Science and Technology",
+          "author": "Suddhasatwa Basu",
+          "uploaded_file_status": "not_file_verified"
+        }
+      ]
+    },
+    {
+      "course_code": "BSB02",
+      "course_title": "Biology for Engineers",
+      "semester": 2,
+      "books": [
+        {
+          "title": "Chemistry of Nanomaterials: Synthesis, Properties and Applications",
+          "author": "C. N. R. Rao et al.",
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "Biosensors: An Introduction",
+          "author": "B. R. Eggins",
+          "publisher": "John Wiley & Sons",
+          "year_as_printed_in_extraction": "1006 (likely OCR error; verify original page)",
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "Tissue Engineering",
+          "authors": [
+            "B. O. Palsson",
+            "S. N. Bhatia"
+          ],
+          "publisher": "Pearson",
+          "year": 2009,
+          "uploaded_file_status": "not_file_verified"
+        }
+      ],
+      "note": "Only a tail-end snippet of the Biology recommended list was available. This list is incomplete and the Eggins year needs checking against the original PDF."
+    },
+    {
+      "course_code": "ESEL2",
+      "course_title": "Elements of Electronics Engineering",
+      "semester": 2,
+      "textbooks": [
+        {
+          "title": "Electronic Devices and Circuits",
+          "authors_as_printed": "Millman & Halkies",
+          "edition": "4th",
+          "publisher": "Tata McGraw Hill",
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "Modern Digital Electronics",
+          "author": "R. P. Jain",
+          "edition": "4th",
+          "publisher": "Tata McGraw Hill",
+          "uploaded_file_status": "not_file_verified"
+        }
+      ],
+      "reference_books": [
+        {
+          "title": "Integrated Electronics",
+          "authors_as_printed": "Millman Halkies",
+          "publisher": "Tata McGraw Hill",
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "Electronic Devices and Circuits Theory",
+          "authors": [
+            "Boylestad",
+            "Nashelsky"
+          ],
+          "edition": "8th",
+          "publisher": "PHI",
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "Solid State Electronic Devices",
+          "authors": [
+            "Ben G. Streetman",
+            "Sanjay Banerjee"
+          ],
+          "edition": "6th",
+          "publisher": "Prentice Hall",
+          "uploaded_file_status": "verified_present_in_conversation_files",
+          "matched_upload_filename": "Solid State Electronic Devices Ben G. Streetman  Sanjay Kumar Banerjee.pdf"
+        },
+        {
+          "title": "Digital Design",
+          "author": "M. Morris Mano",
+          "edition": "4th",
+          "publisher": "Pearson",
+          "uploaded_file_status": "not_file_verified"
+        }
+      ]
+    },
+    {
+      "course_code": "ESED2",
+      "course_title": "Engineering Drawing and Computer Graphics",
+      "semester": 2,
+      "textbooks": [
+        {
+          "title": "Elementary Engineering Drawing",
+          "author": "N. D. Bhatt",
+          "publisher": "Charotar Publishing House",
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "Engineering Graphics",
+          "author": "M. L. Dabhade",
+          "publisher": "Vision Publications, Pune",
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "Engineering Drawing",
+          "author": "Dhananjay Jolhe",
+          "publisher": "Tata McGraw Hill",
+          "uploaded_file_status": "not_file_verified"
+        }
+      ],
+      "reference_books": [
+        {
+          "title": "Fundamentals of Engineering Drawing",
+          "author": "Warren Luzzader",
+          "publisher": "Prentice Hall of India",
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "Engineering Drawing and Computer Graphics",
+          "authors": [
+            "M. B. Shah",
+            "B. C. Rana"
+          ],
+          "publisher": "Pearson Education",
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "Engineering Graphics",
+          "authors": [
+            "B. Agrawal",
+            "C. M. Agrawal"
+          ],
+          "publisher": "Tata McGraw Publication",
+          "uploaded_file_status": "not_file_verified"
+        },
+        {
+          "title": "Civil Engineering Building Practice",
+          "author": "Suraj Singh",
+          "uploaded_file_status": "not_file_verified",
+          "note": "May be programme-specific; confirm applicability before assigning to all branches."
+        }
+      ]
+    },
+    {
+      "course_code": "PCEL2",
+      "course_title": "Fundamentals of Measurement and Sensors",
+      "semester": 2,
+      "books": [],
+      "uploaded_file_status": "no_book_titles_added",
+      "note": "The relevant book-list section was not retrieved from the available source snippets. Do not infer book titles."
+    },
+    {
+      "course_code": "HSM02",
+      "course_title": "Communication Skills",
+      "semester": 2,
+      "books": [],
+      "uploaded_file_status": "no_book_titles_added",
+      "note": "The relevant book-list section was not retrieved from the available source snippets. Do not infer book titles."
+    }
+  ],
+  "excluded_non_book_or_special_entries": [
+    {
+      "course_code": "CCA01",
+      "course_title": "Sports/NSS/NCC/Yoga/Painting/Music/Classical Dance",
+      "reason": "No book list added; activity course."
+    },
+    {
+      "course_code": "CCA02",
+      "course_title": "Sports/NSS/NCC/Yoga/Painting/Music/Classical Dance",
+      "reason": "No book list added; activity course."
+    },
+    {
+      "course_code": "INT02",
+      "course_title": "Summer Internship",
+      "reason": "No book list added; internship requirement."
+    }
+  ],
+  "archive_verification": {
+    "archives_uploaded": [
+      "JUTSYL_PYQs(1).zip",
+      "JUTSYL.part1.rar",
+      "JUTSYL.part2.rar"
+    ],
+    "archive_contents_status": "not_verified",
+    "reason": "The uploaded archives were available as source files, but an individual-file inventory/title-page check has not been completed. Do not label books as present or missing based solely on earlier conversational mentions.",
+    "next_step": "Run archive inventory and inspect candidate book title pages; then update uploaded_file_status field per exact file.",
+    "individual_file_inventory_status": "conversation_file_listing_checked",
+    "archive_parts_status": "RAR archive parts not extracted; inventory reflects individually surfaced files only",
+    "verified_matches_count": 21,
+    "verified_matches": [
+      {
+        "course": "BSM01",
+        "title": "Advanced Engineering Mathematics",
+        "filename": "advanced-engineering-mathematics_by-erwin-kreyszig-__10th_edition-1.pdf"
+      },
+      {
+        "course": "BSM01",
+        "title": "Linear Algebra",
+        "filename": "Lang-linear-algebra.pdf"
+      },
+      {
+        "course": "BSM01",
+        "title": "Linear Algebra and Its Applications",
+        "filename": "Gilbert_Strang_Linear_Algebra_and_Its_Applicatio_230928_225121.pdf"
+      },
+      {
+        "course": "BSM01",
+        "title": "Elementary Linear Algebra",
+        "filename": "elementary_linear_algebra_10th_edition.pdf"
+      },
+      {
+        "course": "BSP01",
+        "title": "Introduction to Quantum Mechanics",
+        "filename": "Griffiths - Introduction to quantum mechanics.pdf"
+      },
+      {
+        "course": "BSP01",
+        "title": "Concepts of Modern Physics",
+        "filename": "Beiser_Concepts of Modern Physics_2003_MP.pdf"
+      },
+      {
+        "course": "BSP01",
+        "title": "Introduction to Solid State Physics",
+        "filename": "Introduction to SOLID STATE CHARLES kittel.pdf"
+      },
+      {
+        "course": "BSP01",
+        "title": "Solid State Electronic Devices",
+        "filename": "Solid State Electronic Devices Ben G. Streetman  Sanjay Kumar Banerjee.pdf"
+      },
+      {
+        "course": "BSP01",
+        "title": "Lasers: Theory and Applications",
+        "filename": "thyagarajan-ghatak_lasers_fundamentals-and-practices.pdf"
+      },
+      {
+        "course": "ESEE1",
+        "title": "Fundamentals of Electrical Engineering",
+        "filename": "Fundamentals_of_Electrical_Engineering_I_9648.pdf"
+      },
+      {
+        "course": "ESEM1",
+        "title": "Engineering Mechanics - Statics",
+        "filename": "ENGINEERING MECHANICS STATICS R. C. HIBBELER.pdf"
+      },
+      {
+        "course": "ESEM1",
+        "title": "Engineering Mechanics - Dynamics",
+        "filename": "ENGINEERING MECHANICS DYNAMICS R. C. Hibbeler.pdf"
+      },
+      {
+        "course": "ESEM1",
+        "title": "Engineering Mechanics - Statics",
+        "filename": "ENGINEERING MECHANICS VOL1 STATICS J.L. MERIAM.pdf"
+      },
+      {
+        "course": "ESEM1",
+        "title": "Engineering Mechanics - Dynamics",
+        "filename": "ENGINEERING MECHANICS VOLUME 2 DYNAMICS J. L. MERIAM  L. G. KRAIGE  J. N. BOLTON.pdf"
+      },
+      {
+        "course": "ESPP1",
+        "title": "How to Solve It by Computer",
+        "filename": "how-to-solve-it-by-computer-r-g-dromey-for-unit-1.pdf"
+      },
+      {
+        "course": "ESPP1",
+        "title": "Problem Solving and Programming Concepts",
+        "filename": "PROBLEM SOLVING  AND PROGRAMMING Maureen Sprankle.pdf"
+      },
+      {
+        "course": "VSC01",
+        "title": "Data Visualization: A Practical Introduction",
+        "filename": "Kieran-Healy-Data-Visualization_-A-Practical-Introduction-Princeton-University-Press-2019.pdf"
+      },
+      {
+        "course": "VSC01",
+        "title": "Data Visualization: Principles and Practice",
+        "filename": "Data Visualization Principles and Practice Alexandru Telea SECOND EDITION.pdf"
+      },
+      {
+        "course": "VSC01",
+        "title": "Information Dashboard Design: Displaying Data for At-a-Glance Monitoring",
+        "filename": "Information Dashboard Design BY STEPHEN FEW.pdf"
+      },
+      {
+        "course": "VSC01",
+        "title": "Data Pre-processing: Enhancing Data for Analysis — The Art of Pre-processing",
+        "filename": "Data Preprocessing.pdf"
+      },
+      {
+        "course": "ESEL2",
+        "title": "Solid State Electronic Devices",
+        "filename": "Solid State Electronic Devices Ben G. Streetman  Sanjay Kumar Banerjee.pdf"
+      }
+    ],
+    "note": "Verified present means the exact or matching book filename appears in the current conversation's file listing. It does not imply OCR/title-page verification, edition verification, or permission to redistribute. Duplicate rows in the verified-match summary were deduplicated on 2026-10-14 by course, title, and filename. This is a metadata cleanup only; it does not verify file contents or bibliographic editions."
+  }
+}

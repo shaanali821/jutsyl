@@ -20,14 +20,16 @@ A public academic resource platform for B.Tech students. The goal is to organize
 - `sample-data/`: safe demo records only; not an official JUT syllabus.
 
 ## Current status
-This repository starts with the architecture and application scaffolding. Official syllabus files, verified PYQs, and permitted book resources still need to be collected and reviewed. Do not treat sample records as official academic information.
+The web client now has a working B.Tech library for CSE, ME, EE, ECE and CE. Choose a semester, then open a subject in Syllabus, PYQs or Books. Save subjects to plan a study month on the current device. The Android client and backend are still scaffolding.
+
+See [catalogue coverage and sources](docs/CATALOGUE.md) for supported schemes, paper counts, known gaps and the CEC Midsems import format. EE semester 8 currently has the 2018–19 scheme only. The historical batch reports and seed records describe earlier imports. The web client reads `web/src/data/`.
 
 ## Local development
 
 ### Web
-1. Install Node.js 20 or later.
+1. Install Node.js 24.
 2. Run `cd web`.
-3. Run `npm install`.
+3. Run `npm ci`.
 4. Run `npm run dev`.
 
 ### Android

@@ -1,0 +1,236 @@
+{
+  "dataset": "JUTSYL First-Year Book Match",
+  "source_syllabus": "Tentative-Syllabus-B.TECH-as-per-NEP.pdf",
+  "session": "2023-2024",
+  "status": "initial_match_needs_file_level_verification",
+  "note": "Matches known uploaded-book titles to the syllabus. This is not proof that every listed book PDF was present in uploaded archives; availability is tracked separately. Do not mark as fully verified until archive file inventory is available.",
+  "courses": [
+    {
+      "course_code": "BSM01",
+      "course_title": "Engineering Mathematics I",
+      "semester": 1,
+      "branch_scope": "Shared first-year course in provided syllabus",
+      "syllabus_textbooks": [
+        {
+          "title": "Advanced Engineering Mathematics",
+          "author": "Erwin Kreyszig",
+          "edition": "10th",
+          "publisher": "Wiley Eastern Ltd.",
+          "match_status": "prescribed_textbook",
+          "uploaded_file_status": "not_verified_by_file_inventory"
+        }
+      ],
+      "syllabus_references": [
+        {
+          "title": "Linear Algebra",
+          "author": "Serge Lang",
+          "edition": "3rd",
+          "publisher": "Springer",
+          "uploaded_file_status": "not_verified_by_file_inventory"
+        },
+        {
+          "title": "Linear Algebra and Its Applications",
+          "author": "Gilbert Strang",
+          "edition": "4th",
+          "publisher": "Cengage Learning",
+          "uploaded_file_status": "not_verified_by_file_inventory"
+        },
+        {
+          "title": "Elementary Linear Algebra",
+          "authors": [
+            "Howard Anton",
+            "Chris Rorres"
+          ],
+          "edition": "10th",
+          "publisher": "John Wiley & Sons",
+          "uploaded_file_status": "not_verified_by_file_inventory"
+        },
+        {
+          "title": "Calculus for Scientists and Engineers",
+          "author": "K. D. Joshi",
+          "publisher": "CRC Press",
+          "uploaded_file_status": "not_verified_by_file_inventory"
+        },
+        {
+          "title": "A Course in Calculus and Real Analysis",
+          "authors": [
+            "Sudhir Ghorpade",
+            "Balmohan Limaye"
+          ],
+          "edition": "1st",
+          "publisher": "Springer-Verlag New York",
+          "uploaded_file_status": "not_verified_by_file_inventory"
+        }
+      ],
+      "uploaded_titles_mentioned_in_conversation": [
+        "Linear Algebra — Serge Lang",
+        "Linear Algebra and Its Applications — Gilbert Strang",
+        "Elementary Linear Algebra — Howard Anton and Chris Rorres"
+      ],
+      "mapping_note": "These title mentions match syllabus references; exact file presence and edition still need archive inventory."
+    },
+    {
+      "course_code": "BSP01",
+      "course_title": "Engineering Physics",
+      "semester": 1,
+      "syllabus_textbooks": [
+        {
+          "title": "A Textbook of Engineering Physics",
+          "authors": [
+            "Avadhanulu",
+            "Kshirsagar"
+          ],
+          "publisher": "S. Chand",
+          "uploaded_file_status": "not_verified_by_file_inventory"
+        }
+      ],
+      "syllabus_references": [
+        {
+          "title": "Introduction to Quantum Mechanics",
+          "author": "David J. Griffiths",
+          "uploaded_file_status": "mentioned_in_prior_batch_summary_not_file_verified"
+        },
+        {
+          "title": "Concepts of Modern Physics",
+          "author": "Arthur Beiser",
+          "edition": "6th",
+          "year": 2003,
+          "isbn": "0072448482",
+          "uploaded_file_status": "identified_in_second_batch_by_prior_assistant"
+        },
+        {
+          "title": "Introduction to Solid State Physics",
+          "author": "Charles Kittel",
+          "publisher": "Wiley",
+          "uploaded_file_status": "not_verified_by_file_inventory"
+        },
+        {
+          "title": "Solid State Physics",
+          "author": "S. O. Pillai",
+          "publisher": "New Age International",
+          "uploaded_file_status": "not_verified_by_file_inventory"
+        },
+        {
+          "title": "Solid State Electronic Devices",
+          "authors": [
+            "Ben G. Streetman",
+            "Sanjay Banerjee"
+          ],
+          "publisher": "Pearson Prentice Hall",
+          "uploaded_file_status": "not_verified_by_file_inventory"
+        },
+        {
+          "title": "Lasers: Theory and Applications",
+          "authors": [
+            "K. Thyagarajan",
+            "A. K. Ghatak"
+          ],
+          "publisher": "Macmillan India",
+          "uploaded_file_status": "not_verified_by_file_inventory"
+        }
+      ],
+      "uploaded_titles_mentioned_in_conversation": [
+        "Concepts of Modern Physics — Arthur Beiser",
+        "Introduction to Quantum Mechanics — David J. Griffiths",
+        "Introduction to Solid State Physics — Charles Kittel",
+        "Solid State Electronic Devices — Ben G. Streetman and Sanjay Banerjee",
+        "Lasers: Fundamentals and Applications — K. Thyagarajan and A. K. Ghatak"
+      ],
+      "mapping_note": "Beiser title identified in second-batch discussion; other title mentions are inherited from prior assistant inventory and require direct file verification."
+    },
+    {
+      "course_code": "VSC01",
+      "course_title": "Data Visualization and Pre-processing",
+      "semester": 1,
+      "syllabus_textbooks": [
+        {
+          "title": "Data Visualization: A Practical Introduction",
+          "author": "Kieran Healy",
+          "publisher": "Princeton University Press",
+          "year": 2018,
+          "uploaded_file_status": "not_verified_by_file_inventory"
+        },
+        {
+          "title": "Data Visualization: Using Power BI, Orange and Excel",
+          "author": "Shirshendu Roy",
+          "publisher": "Notion Press",
+          "year": 2021,
+          "uploaded_file_status": "not_verified_by_file_inventory"
+        },
+        {
+          "title": "Data Pre-processing: Enhancing Data for Analysis — The Art of Pre-processing",
+          "author": "Daniel Garfield",
+          "year": 2023,
+          "uploaded_file_status": "not_verified_by_file_inventory"
+        }
+      ],
+      "syllabus_references": [
+        {
+          "title": "Foundations of Data Visualization",
+          "authors": [
+            "Min Chen",
+            "Helwig Hauser",
+            "Penny Rheingans",
+            "Gerik Scheuermann"
+          ],
+          "publisher": "Springer",
+          "year": 2020,
+          "uploaded_file_status": "not_verified_by_file_inventory"
+        },
+        {
+          "title": "Data Visualization: A Handbook for Data Driven Design",
+          "author": "Andy Kirk",
+          "publisher": "SAGE",
+          "year": 2019,
+          "uploaded_file_status": "not_verified_by_file_inventory"
+        },
+        {
+          "title": "Data Visualization: Principles and Practice",
+          "author": "Alexandru C. Telea",
+          "edition": "2nd",
+          "publisher": "CRC Press",
+          "year": 2014,
+          "isbn": "978-1-4665-8526-3",
+          "uploaded_file_status": "identified_in_second_batch_by_prior_assistant"
+        },
+        {
+          "title": "Information Dashboard Design: Displaying Data for At-a-Glance Monitoring",
+          "author": "Stephen Few",
+          "edition": "2nd",
+          "publisher": "Analytics Press",
+          "year": 2013,
+          "uploaded_file_status": "not_verified_by_file_inventory"
+        },
+        {
+          "title": "Visualizing Data: Exploring and Explaining Data with the Processing Environment",
+          "author": "Ben Fry",
+          "publisher": "O'Reilly",
+          "year": 2008,
+          "uploaded_file_status": "not_verified_by_file_inventory"
+        },
+        {
+          "title": "Introduction to Data Mining",
+          "authors": [
+            "Pang-Ning Tan",
+            "Michael Steinbach",
+            "Vipin Kumar"
+          ],
+          "edition": "2nd",
+          "publisher": "Pearson Addison-Wesley",
+          "uploaded_file_status": "not_verified_by_file_inventory"
+        }
+      ],
+      "uploaded_titles_mentioned_in_conversation": [
+        "Data Visualization: Principles and Practice — Alexandru C. Telea",
+        "Data Preprocessing — Chapter 3 (complete book title/author unconfirmed)"
+      ],
+      "mapping_note": "Telea is a direct syllabus reference match. The 51-page data preprocessing chapter is relevant by topic, but its full bibliographic identity must be checked."
+    }
+  ],
+  "next_actions": [
+    "Inspect each archive's actual file listing and title pages",
+    "Set uploaded_file_status to verified_present or missing only after inspection",
+    "Search remaining first-year course sections in the syllabus and add their prescribed books",
+    "Keep copyrighted book PDFs out of public distribution unless permission or open licensing is confirmed; bibliographic metadata can be catalogued"
+  ]
+}
