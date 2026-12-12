@@ -77,7 +77,7 @@ test("book title and author search, bookmarks and monthly plan persist", async (
   await page.locator(".schedule input").fill("2027-02");
   await page.reload();
   await button(page, "Saved").click();
-  await expect(page.locator(".schedule input")).toHaveValue("2027-02");
+  await expect(page.locator(".month-chip")).toHaveText("Feb 2027");
   await page.getByLabel("Filter study month").fill("2027-03");
   await expect(page.locator("article")).toHaveCount(0);
 });
@@ -117,7 +117,7 @@ test("source integrity and nonempty references", () => {
   }
 });
 
-test("Calendar uses published periods and distinguishes missing terms", async ({
+test("Calendar distinguishes archives and current published periods", async ({
   page,
 }) => {
   await button(page, "Notices").click();
@@ -128,5 +128,85 @@ test("Calendar uses published periods and distinguishes missing terms", async ({
   await calendar.getByLabel("Calendar semester").selectOption("7");
   await expect(calendar.getByText("25 Aug 2026")).toBeVisible();
   await calendar.getByLabel("Calendar semester").selectOption("2");
-  await expect(calendar.getByText(/awaiting confirmation/)).toBeVisible();
+  await expect(calendar.getByText(/2025–26 archive/)).toBeVisible();
+  await expect(calendar.getByText("1 Apr 2026")).toBeVisible();
+  await calendar.getByLabel("Calendar semester").selectOption("6");
+  await expect(calendar.getByText("15 Feb 2026")).toBeVisible();
+  await calendar.getByLabel("Calendar semester").selectOption("8");
+  await expect(calendar.getByText("Viva voce")).toBeVisible();
+});
+
+test("Saved allows selecting several subjects per month and several months per subject", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await button(page, "Saved").click();
+  const month = page.getByLabel("Filter study month");
+  await month.fill("2027-01");
+  await button(page, "Choose subjects").click();
+  await page
+    .getByRole("checkbox", { name: /Engineering Mathematics I/ })
+    .check();
+  await page.getByRole("checkbox", { name: /Engineering Physics/ }).check();
+  await expect(page.locator("article")).toHaveCount(2);
+  await button(page, "Done").click();
+  await month.fill("2027-02");
+  await button(page, "Choose subjects").click();
+  await page
+    .getByRole("checkbox", { name: /Engineering Mathematics I/ })
+    .check();
+  await expect(page.locator("article")).toHaveCount(1);
+  await expect(page.locator(".month-chip")).toHaveCount(2);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(360);
+  await page.reload();
+  await button(page, "Saved").click();
+  await month.fill("2027-01");
+  await expect(page.locator("article")).toHaveCount(2);
+  await button(page, "Remove Jan 2027 from Engineering Mathematics I").click();
+  await expect(page.locator("article")).toHaveCount(1);
+  await month.fill("2027-02");
+  await expect(page.locator("article")).toContainText(
+    "Engineering Mathematics I",
+  );
+});
+
+test("Session 2024 and the scheduled month in 2025 remain separate", async ({
+  page,
+}) => {
+  await button(page, "PYQs").click();
+  await page.getByLabel("Exam year").selectOption("2024");
+  await page.getByLabel("Exam month").selectOption("March");
+  await page
+    .locator("article .subject")
+    .filter({ hasText: "Engineering Mathematics I" })
+    .click();
+  await expect(page.locator(".exam-date").first()).toContainText(
+    "Scheduled 26 March 2025",
+  );
+  await expect(
+    page.getByRole("link", { name: /2024 session timetable/ }),
+  ).toHaveAttribute("href", /Revised-Examination-Program/);
+  await page.getByLabel("Exam month").selectOption("April");
+  await expect(
+    page
+      .locator("article .subject")
+      .filter({ hasText: "Engineering Mathematics I" }),
+  ).toHaveCount(0);
+  await expect(
+    page.locator("article .subject").filter({ hasText: "Engineering Physics" }),
+  ).toHaveCount(1);
+});
+test("Open reading search finds supplementary texts", async ({ page }) => {
+  await button(page, "Books").click();
+  await page.getByRole("searchbox").fill("Beej");
+  const programming = page
+    .locator("article")
+    .filter({ hasText: "Programming for Problem Solving" });
+  await programming.locator(".subject").click();
+  await expect(programming.getByRole("link", { name: /Beej/ })).toHaveAttribute(
+    "href",
+    "https://beej.us/guide/bgc/",
+  );
 });

@@ -9,10 +9,10 @@ import {
   ArrowRight,
   ArrowUpRight,
   FileText,
-  CalendarDays,
   ChevronDown,
 } from "lucide-react";
 import Calendar from "./Calendar";
+import { ChooseSubjects, StudyMonths, planned, type Plan } from "./StudyPlan";
 import Illustration from "./Illustration";
 import {
   branches,
@@ -22,6 +22,8 @@ import {
   syllabi,
   papers,
   groupPapers,
+  timetable,
+  examDate,
   sameSubject,
   match,
   keyOf,
@@ -35,7 +37,7 @@ import "./reader.css";
 
 const Reader = lazy(() => import("./Reader"));
 const jut = "https://jutranchi.ac.in/?page_id=6521";
-const blankPlan: Record<string, string> = {};
+const blankPlan: Plan = {};
 const colours = [
   "#285bb1",
   "#7650a5",
@@ -95,9 +97,15 @@ function Select({
       value={value}
       onChange={(e) => change(e.target.value)}
     >
-      {options.map((x) => (
-        <option key={x}>{x}</option>
-      ))}
+      {label === "Semester"
+        ? [1, 2, 3, 4].map((n) => (
+            <optgroup key={n} label={"Year " + n}>
+              {options.slice(2 * n - 2, 2 * n).map((x) => (
+                <option key={x}>{x}</option>
+              ))}
+            </optgroup>
+          ))
+        : options.map((x) => <option key={x}>{x}</option>)}
     </select>
   );
 }
@@ -128,7 +136,7 @@ function Books({ course: c }: { course: Course }) {
           <BookOpen size={18} />
           <span>
             {title}
-            <small>Open textbook · supplementary reading</small>
+            <small>Free online reading · supplementary</small>
           </span>
           <ArrowUpRight size={16} />
         </a>
@@ -179,8 +187,8 @@ function PaperList({ items }: { items: Paper[] }) {
         >
           <FileText size={19} />
           <span>
-            {p.month ? months[p.month] + " " : ""}
             {p.year}
+            {examDate(p) && <span className="exam-date"> · {examDate(p)}</span>}
             <small>
               {[
                 p.source,
@@ -197,6 +205,21 @@ function PaperList({ items }: { items: Paper[] }) {
           <small>{p.url.includes(".pdf") ? "Open PDF" : "View paper"} ↗</small>
         </a>
       ))}
+      {[...new Set(items.map(timetable))].map((link) => {
+        if (!link) return null;
+        const item = items.find((p) => timetable(p) === link)!;
+        return (
+          <a
+            className="timetable"
+            key={link}
+            href={link}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {item.year} session timetable ↗
+          </a>
+        );
+      })}
     </div>
   );
 }
@@ -253,6 +276,16 @@ export default function App() {
     inSaved = page === "Saved";
   const key = (c: Course) => branch + "/" + s + "/" + keyOf(c);
   const has = (id: string) => Object.hasOwn(saved, id);
+  function assignMonth(course: Course) {
+    const id = key(course);
+    setSaved((old) => {
+      const current = planned(old[id]);
+      const dates = current.includes(plan)
+        ? current.filter((d) => d !== plan)
+        : [...current, plan].sort();
+      return { ...old, [id]: dates };
+    });
+  }
   function toggle(id: string) {
     setSaved((old) => {
       const next = { ...old };
@@ -310,13 +343,18 @@ export default function App() {
   const subset = list.filter(
     (c) =>
       (kind === "All subjects" || kind === c.kind) &&
-      (!inSaved || (has(key(c)) && (!plan || saved[key(c)] === plan))) &&
+      (!inSaved ||
+        (has(key(c)) && (!plan || planned(saved[key(c)]).includes(plan)))) &&
       (match(c.title + " " + c.code, q) ||
         (tab === "Books" &&
-          [...c.books, ...suggestions(c)].some((b) => match(b, q)))),
+          [
+            ...c.books,
+            ...suggestions(c),
+            ...openFor(c.title).map(([, title]) => title),
+          ].some((b) => match(b, q)))),
   );
   const savedKeys = Object.keys(saved).filter(
-    (k) => !plan || saved[k] === plan,
+    (k) => !plan || planned(saved[k]).includes(plan),
   );
   const savedElsewhere = [
     ...new Set(savedKeys.map((k) => k.split("/").slice(0, 2).join("/"))),
@@ -393,7 +431,7 @@ export default function App() {
             </h1>
             <p>
               {inSaved
-                ? "Choose a study month for any saved subject on this device."
+                ? "Choose a month and select the subjects you want to study."
                 : page === "Notices"
                   ? "University announcements and academic updates."
                   : "Your syllabus, previous papers and books in one place."}
@@ -471,16 +509,14 @@ export default function App() {
               </div>
             </section>
             {inSaved && (
-              <div className="study">
-                <CalendarDays size={18} /> Study month{" "}
-                <input
-                  type="month"
-                  aria-label="Filter study month"
-                  value={plan}
-                  onChange={(e) => setPlan(e.target.value)}
-                />
-                {plan && <button onClick={() => setPlan("")}>Clear</button>}
-              </div>
+              <ChooseSubjects
+                key={branch + sem}
+                plan={plan}
+                change={setPlan}
+                list={list}
+                selected={(c) => planned(saved[key(c)]).includes(plan)}
+                toggle={assignMonth}
+              />
             )}
             {inSaved && savedElsewhere.length > 0 && (
               <div className="study">
@@ -607,9 +643,10 @@ export default function App() {
                 )}
                 {scoped.length > 0 && (
                   <p className="hint">
-                    Papers include older schemes and alternate scans. Check the
-                    code on the exam header. Months are shown only when recorded
-                    by the source.
+                    Year refers to the exam session. Month follows the printed
+                    exam date or a published timetable and can fall in the next
+                    calendar year. Older schemes and alternate scans are
+                    included.
                   </p>
                 )}
               </>
@@ -700,6 +737,7 @@ export default function App() {
                               reset();
                               setExam("JUT");
                               setQ(c.title);
+                              setOpen("paper/" + c.title);
                             }}
                           >
                             PYQs
@@ -707,17 +745,13 @@ export default function App() {
                         </div>
                       )}
                       {inSaved && (
-                        <label className="schedule">
-                          Study in{" "}
-                          <input
-                            type="month"
-                            aria-label={"Study month for " + c.title}
-                            value={saved[id] || ""}
-                            onChange={(e) =>
-                              setSaved({ ...saved, [id]: e.target.value })
-                            }
-                          />
-                        </label>
+                        <StudyMonths
+                          course={c}
+                          dates={planned(saved[id])}
+                          update={(dates) =>
+                            setSaved((old) => ({ ...old, [id]: dates }))
+                          }
+                        />
                       )}
                       {tab === "Books" && open === id && <Books course={c} />}
                     </article>
@@ -755,7 +789,9 @@ export default function App() {
                 {!subset.length && (
                   <div className="empty">
                     {inSaved
-                      ? "No saved subjects for this selection. Use the bookmark beside a subject in Library."
+                      ? plan
+                        ? "No matches for this month. Use Choose subjects to edit your plan."
+                        : "Bookmark a subject in Library or pick a study month above."
                       : "No matching subjects. Try a different search or filter."}
                   </div>
                 )}

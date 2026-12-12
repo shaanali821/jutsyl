@@ -1,10 +1,42 @@
 import { useState } from "react";
 import { semesters } from "./catalog";
-const source =
+
+const oddSource =
   "https://jutranchi.ac.in/wp-content/uploads/2026/11/JUT_Academic_Calendar_2026-27.pdf#page=2";
-export default function Calendar({ initial }: { initial: number }) {
-  const [sem, choose] = useState(initial);
-  const dates = [
+const evenSource =
+  "https://jutranchi.ac.in/wp-content/uploads/2026/05/Academic-Examination-Calendar-2025-26_Website.pdf#page=2";
+const original =
+  "https://jutranchi.ac.in/wp-content/uploads/2025/08/Academic-Calendar-2025-26-1.pdf#page=2";
+
+function milestones(sem: number) {
+  if (sem === 8)
+    return [
+      ["2 Jan 2026", "Classes begin"],
+      ["3–8 Feb 2026", "First project review or midsemester"],
+      ["4–10 Mar 2026", "Second project review or midsemester"],
+      ["Second week of May 2026", "Exam forms and verification"],
+      ["Fourth week of May 2026", "Viva voce"],
+      ["Jun 2026", "Expected results"],
+    ];
+  if (sem === 6)
+    return [
+      ["15 Feb 2026", "Classes begin"],
+      ["Second week of May 2026", "First midsemester"],
+      ["16 May – 18 Jul 2026", "Summer internship"],
+      ["Third week of Jul 2026", "Second midsemester and exam forms"],
+      ["Fourth week of Jul 2026", "End-semester exams"],
+      ["Sep 2026", "Expected results"],
+    ];
+  if (sem === 2 || sem === 4)
+    return [
+      ["1 Apr 2026", "Classes begin"],
+      ["Fourth week of May 2026", "First midsemester"],
+      ["From 1 Jun 2026", "Six-week internship"],
+      ["First week of Aug 2026", "Second midsemester"],
+      ["Second week of Aug 2026", "Exam forms and verification"],
+      ["Third week of Aug 2026", "End-semester exams"],
+    ];
+  return [
     [
       sem === 7 ? "25 Aug 2026" : sem === 5 ? "15 Sep 2026" : "16 Sep 2026",
       "Classes begin",
@@ -23,6 +55,10 @@ export default function Calendar({ initial }: { initial: number }) {
     ],
     ["Feb–Mar 2027", "Expected results"],
   ];
+}
+export default function Calendar({ initial }: { initial: number }) {
+  const [sem, choose] = useState(initial);
+  const archive = sem % 2 === 0;
   return (
     <section aria-label="B.Tech academic calendar" className="calendar">
       <div className="heading">
@@ -40,32 +76,41 @@ export default function Calendar({ initial }: { initial: number }) {
         </select>
       </div>
       <p className="hint">
-        B.Tech · Year {Math.ceil(sem / 2)} · 2026–27 ·{" "}
-        <a href={source} target="_blank" rel="noreferrer">
+        B.Tech · Year {Math.ceil(sem / 2)} ·{" "}
+        {archive ? "2025–26 archive" : "2026–27"} ·{" "}
+        <a
+          href={archive ? evenSource : oddSource}
+          target="_blank"
+          rel="noreferrer"
+        >
           JUT calendar ↗
         </a>
       </p>
-      {sem % 2 === 1 ? (
-        <>
-          <dl>
-            {dates.map(([date, event]) => (
-              <div key={event}>
-                <dt>{date}</dt>
-                <dd>{event}</dd>
-              </div>
-            ))}
-          </dl>
-          <small>
-            University schedule. Confirm exact dates with your college. Plan
-            individual subjects in Saved.
-          </small>
-        </>
-      ) : (
-        <p className="hint">
-          The published B.Tech calendar covers odd semesters. Dates for this
-          semester are awaiting confirmation.
-        </p>
-      )}
+      <dl>
+        {milestones(sem).map(([date, event]) => (
+          <div key={event}>
+            <dt>{date}</dt>
+            <dd>{event}</dd>
+          </div>
+        ))}
+      </dl>
+      <small>
+        {sem === 8 && (
+          <>
+            The{" "}
+            <a href={original} target="_blank" rel="noreferrer">
+              original calendar
+            </a>{" "}
+            lists semester 8. The May update labels the fourth-year table for
+            the same batch as semester 6. Confirm the viva dates with your
+            college.{" "}
+          </>
+        )}
+        {archive
+          ? "Historical dates for the previous batch."
+          : "University schedule. Confirm exact dates with your college."}{" "}
+        Plan individual subjects in Saved.
+      </small>
     </section>
   );
 }

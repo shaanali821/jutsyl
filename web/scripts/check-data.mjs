@@ -8,6 +8,8 @@ import {
   syllabi,
   keyOf,
   suggestions,
+  timetable,
+  openFor,
 } from "../src/catalog.ts";
 
 function scope(row) {
@@ -48,6 +50,14 @@ for (const p of Object.values(papers).flat()) {
   scope(p);
   assert.ok(Number.isInteger(p.month) && p.month >= 0 && p.month <= 12);
   assert.ok(Number.isInteger(p.year) && p.year >= 2018);
+  assert.ok(!(p.scheduled && p.held));
+  if (p.scheduled) assert.ok(timetable(p)?.startsWith("https://"));
+  const date = p.scheduled || p.held;
+  if (date) {
+    assert.match(date, /^20[0-9]{2}-[0-9]{2}(-[0-9]{2})?$/);
+    assert.equal(Number(date.slice(5, 7)), p.month);
+    assert.ok(new Date(date).toISOString().startsWith(date));
+  }
   const url = new URL(p.url);
   assert.ok(url.protocol === "https:" && !url.username && !url.password);
   if (url.hash.startsWith("#page="))
@@ -78,6 +88,11 @@ for (const b of branches) {
 console.log({
   courses: courses.length,
   referenceStrings: refs.size,
+  openReadingSources: new Set(
+    courses.flatMap((c) => openFor(c.title).map(([, , link]) => link)),
+  ).size,
+  rowsWithOpenReading: courses.filter((c) => openFor(c.title).length).length,
+  dates: papers.JUT.filter((p) => p.month).length,
   JUT: papers.JUT.length,
   CEC: papers["CEC Midsems"].length,
 });

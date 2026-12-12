@@ -558,3 +558,66 @@ summary {
   font-size: 13px;
   font-weight: 500;
 }
+.schedule {
+  flex-wrap: wrap;
+}
+.schedule label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.month-chip {
+  padding: 6px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--a) 8%, transparent);
+  color: var(--a);
+}
+.choose-subjects {
+  max-height: 300px;
+  min-width: 0;
+  overflow: auto;
+  margin: 0 0 24px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(275px, 100%), 1fr));
+  gap: 4px 14px;
+}
+.choose-subjects legend {
+  font-weight: 600;
+  padding: 0 4px;
+}
+.choose-subjects label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  padding: 10px 0;
+  line-height: 1.4;
+  font-size: 13px;
+}
+.choose-subjects input {
+  height: 16px;
+  width: 16px;
+  flex: none;
+  accent-color: var(--a);
+}
+.choose-subjects small {
+  display: inline;
+}
+.timetable {
+  display: inline-block;
+  margin: 10px 16px 8px 0;
+  font-size: 12px;
+}
+.exam-date {
+  font-weight: 400;
+  color: var(--m);
+  font-size: 12px;
+}

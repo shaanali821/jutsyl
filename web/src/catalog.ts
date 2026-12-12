@@ -1,3 +1,4 @@
+import schedules from "./data/timetables.json" with { type: "json" };
 import reading from "./data/supplementary.json" with { type: "json" };
 import curriculum from "./data/courses.json" with { type: "json" };
 import sources from "./data/syllabi.json" with { type: "json" };
@@ -34,6 +35,24 @@ export const courses = curriculum;
 export const syllabi: Record<string, string> = sources;
 export type Course = (typeof courses)[number];
 export type Paper = (typeof archive)[number];
+const schedulesBySession: Record<string, string> = schedules;
+export function timetable(p: Paper) {
+  return p.scheduled
+    ? schedulesBySession[p.year + "-" + p.semester]
+    : undefined;
+}
+export function examDate(p: Paper) {
+  const iso = p.scheduled || p.held;
+  if (!iso) return p.month ? months[p.month] + " " + p.year : "";
+  const [year, month, day] = iso.split("-");
+  return (
+    (p.scheduled ? "Scheduled " : "Held ") +
+    (day ? Number(day) + " " : "") +
+    months[Number(month)] +
+    " " +
+    year
+  );
+}
 export const papers: Record<string, Paper[]> = {
   JUT: archive,
   "CEC Midsems": college,
@@ -64,6 +83,14 @@ export function groupPapers(rows: Paper[]) {
     const existing = result.get(key);
     if (existing) existing.push(p);
     else result.set(key, [p]);
+  }
+  // Within a session, prefer the single-paper PDF to a page within a scan bundle.
+  for (const items of result.values()) {
+    items.sort(
+      (a, b) =>
+        b.year - a.year ||
+        Number(a.url.includes("#page=")) - Number(b.url.includes("#page=")),
+    );
   }
   return [...result.values()].sort((a, b) =>
     a[0].title.localeCompare(b[0].title),
@@ -107,6 +134,71 @@ export const suggestions = (c: Course) => {
   return additional[c.code] || [];
 };
 const openBooks: [RegExp, string, string][] = [
+  [
+    /engineering mechanics|mechanics of solids|solid mechanics/i,
+    "Engineering Statics",
+    "https://engineeringstatics.org/",
+  ],
+  [
+    /engineering mechanics|kinematics|mechanical vibration/i,
+    "Mechanics Map",
+    "https://mechanicsmap.org/",
+  ],
+  [
+    /fluid mechanics|fluid machines|hydraulics/i,
+    "Fluid Mechanics — Genick Bar-Meir",
+    "https://eng.libretexts.org/Bookshelves/Civil_Engineering/Fluid_Mechanics_%28Bar-Meir%29",
+  ],
+  [
+    /theory of structures|structural analysis|structural dynamics|design of steel|design of concrete|bridge engineering/i,
+    "Structural Analysis — Felix Udoeyo",
+    "https://eng.libretexts.org/Bookshelves/Civil_Engineering/Structural_Analysis_%28Udoeyo%29",
+  ],
+  [
+    /digital signal processing|signals and systems|speech processing|image processing/i,
+    "The Scientist and Engineer’s Guide to Digital Signal Processing",
+    "https://www.dspguide.com/",
+  ],
+  [
+    /electronics|digital circuit|network theory|analog circuit/i,
+    "Learn About Electronics",
+    "https://www.learnabout-electronics.org/",
+  ],
+  [
+    /probability and statistics|statistical methods|statistics for/i,
+    "Introductory Statistics 2e",
+    "https://openstax.org/details/books/introductory-statistics-2e",
+  ],
+  [
+    /data science|probability and statistics/i,
+    "Think Stats, 2nd edition",
+    "https://greenteapress.com/wp/think-stats-2e/",
+  ],
+  [
+    /programming for problem solving|programming in c\b/i,
+    "Beej’s Guide to C Programming",
+    "https://beej.us/guide/bgc/",
+  ],
+  [
+    /algorithms|data structures/i,
+    "Algorithms — Jeff Erickson",
+    "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+  ],
+  [
+    /computer network|data network|network protocols/i,
+    "Computer Networking — Principles, Protocols and Practice",
+    "https://www.computer-networking.info/",
+  ],
+  [
+    /social network/i,
+    "Networks, Crowds, and Markets",
+    "https://www.cs.cornell.edu/home/kleinber/networks-book/",
+  ],
+  [
+    /machine learning|deep learning|neural networks|computer vision|artificial intelligence/i,
+    "Dive into Deep Learning",
+    "https://d2l.ai/",
+  ],
   [
     /engineering mathematics/i,
     "Calculus, Volume 1",
