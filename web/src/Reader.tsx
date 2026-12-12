@@ -248,17 +248,22 @@ export default function Reader({
       let line = "";
       let lastY: number | undefined;
       for (const item of content.items) {
-        if (!("str" in item) || !item.str.trim()) continue;
+        if (!("str" in item)) continue;
+        if (!item.str.trim()) {
+          if (item.str || item.hasEOL) line += " ";
+          continue;
+        }
         const y = item.transform[5];
         if (
           lastY !== undefined &&
           Math.abs(y - lastY) > Math.max(1, item.height) * 1.65 &&
-          line
+          line.trim()
         ) {
           blocks.push(line.trim());
           line = "";
         }
-        line += item.str + " ";
+        line += item.str;
+        if (item.hasEOL) line += " ";
         lastY = y;
       }
       if (line.trim()) blocks.push(line.trim());

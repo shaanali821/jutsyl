@@ -244,7 +244,7 @@ test.describe("Phone PDF reader", () => {
     await page.setViewportSize({ width: 844, height: 390 });
     await expect.poll(width).toBeGreaterThan(original + 200);
     await dialog.getByRole("button", { name: "Text view" }).click();
-    await expect(dialog.getByRole("article")).toContainText(/mathematics/i);
+    await expect(dialog.getByRole("article")).toContainText("Analyze the dynamics");
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(844);
