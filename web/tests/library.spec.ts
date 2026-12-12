@@ -207,6 +207,72 @@ test("Open reading search finds supplementary texts", async ({ page }) => {
   await programming.locator(".subject").click();
   await expect(programming.getByRole("link", { name: /Beej/ })).toHaveAttribute(
     "href",
-    "https://beej.us/guide/bgc/",
+    "https://beej.us/guide/bgc/html/split/",
   );
+});
+
+test.describe("Phone PDF reader", () => {
+  test.use({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 3,
+    isMobile: true,
+  });
+  test("draws at screen resolution, fits after rotation and zooms without clipping the left edge", async ({
+    page,
+  }) => {
+    await page
+      .getByRole("button", { name: /Engineering Mathematics I BSM01/ })
+      .click();
+    const dialog = page.getByRole("dialog");
+    const canvas = dialog.locator("canvas");
+    const width = () => canvas.evaluate((c) => c.clientWidth);
+    const density = () =>
+      canvas.evaluate((c) => (c as HTMLCanvasElement).width / c.clientWidth);
+    await expect.poll(density).toBeGreaterThan(2.95);
+    const original = await width();
+    expect(original).toBeLessThanOrEqual(390);
+    await dialog.getByRole("button", { name: "Zoom in" }).click();
+    await expect.poll(width).toBeGreaterThan(original * 1.2);
+    await expect.poll(density).toBeGreaterThan(2.95);
+    expect(
+      await canvas.evaluate((c) => c.getBoundingClientRect().left),
+    ).toBeGreaterThanOrEqual(0);
+    await dialog
+      .getByRole("button", { name: "Reset to fit page width" })
+      .click();
+    await expect.poll(width).toBe(original);
+    await page.setViewportSize({ width: 844, height: 390 });
+    await expect.poll(width).toBeGreaterThan(original + 200);
+    await dialog.getByRole("button", { name: "Text view" }).click();
+    await expect(dialog.getByRole("article")).toContainText(/mathematics/i);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(844);
+  });
+
+  test("opens a textbook and a device PDF in the same reader", async ({
+    page,
+  }) => {
+    await button(page, "Books").click();
+    await page
+      .locator("article .subject")
+      .filter({ hasText: "Programming for Problem Solving" })
+      .click();
+    await page.getByRole("button", { name: /Beej.*Read original PDF/ }).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.getByText("Page 1 of 332")).toBeVisible();
+    await expect
+      .poll(() =>
+        dialog
+          .locator("canvas")
+          .evaluate((c) => (c as HTMLCanvasElement).width / c.clientWidth),
+      )
+      .toBeGreaterThan(2.95);
+    await dialog.getByRole("button", { name: "Close", exact: true }).click();
+    await page
+      .getByLabel("Choose a PDF from this device")
+      .setInputFiles("public/resources/syllabus/whole-syllabus.pdf");
+    await expect(dialog.getByText("Page 1 of 74")).toBeVisible();
+    await expect(dialog).toHaveAccessibleName(/whole-syllabus.pdf/);
+  });
 });

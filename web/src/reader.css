@@ -10,6 +10,7 @@
 /* PDF.js reader workspace */
 .pdf-reader {
   width: min(1500px, 100%);
+  min-width: 0;
   height: min(960px, calc(100dvh - 24px));
   background: #eef0ed;
   border: 1px solid #dce5d9;
@@ -58,12 +59,6 @@
   align-items: center;
   gap: 6px;
 }
-.zoom-label {
-  font-size: 10px;
-  min-width: 36px;
-  text-align: center;
-  color: #e6eee4;
-}
 .pdf-reader-pagebar {
   display: flex;
   align-items: center;
@@ -84,7 +79,7 @@
   min-height: 0;
   overflow: auto;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: flex-start;
   padding: 22px;
   background: #dfe3de;
@@ -92,6 +87,7 @@
 .pdf-page-canvas {
   display: block;
   max-width: none;
+  margin-inline: auto;
   height: auto;
   background: #fff;
   box-shadow: 0 4px 22px #17281a25;
@@ -221,4 +217,25 @@
   .reader-theme-choice {
     padding: 5px 6px;
   }
+}
+
+.reader-text {
+  width: 100%;
+  max-width: 65ch;
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 36px);
+  background: white;
+  color: #19252d;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.reader-text p {
+  margin: 0 0 0.8em;
+}
+.reader-theme-sepia .reader-text {
+  background: #fff6e5;
+}
+.reader-theme-dark .reader-text {
+  background: #232625;
+  color: #f3f3f1;
 }

@@ -133,7 +133,7 @@ export const suggestions = (c: Course) => {
   if (suggestedTitles[c.title]) return [suggestedTitles[c.title]];
   return additional[c.code] || [];
 };
-const openBooks: [RegExp, string, string][] = [
+const openBooks: [RegExp, string, string, string?][] = [
   [
     /engineering mechanics|mechanics of solids|solid mechanics/i,
     "Engineering Statics",
@@ -167,17 +167,18 @@ const openBooks: [RegExp, string, string][] = [
   [
     /probability and statistics|statistical methods|statistics for/i,
     "Introductory Statistics 2e",
-    "https://openstax.org/details/books/introductory-statistics-2e",
+    "https://openstax.org/books/introductory-statistics-2e/pages/preface",
   ],
   [
     /data science|probability and statistics/i,
     "Think Stats, 2nd edition",
-    "https://greenteapress.com/wp/think-stats-2e/",
+    "https://greenteapress.com/thinkstats2/html/index.html",
   ],
   [
     /programming for problem solving|programming in c\b/i,
     "Beej’s Guide to C Programming",
-    "https://beej.us/guide/bgc/",
+    "https://beej.us/guide/bgc/html/split/",
+    "./readings/beej-guide-to-c.pdf",
   ],
   [
     /algorithms|data structures/i,
@@ -202,22 +203,22 @@ const openBooks: [RegExp, string, string][] = [
   [
     /engineering mathematics/i,
     "Calculus, Volume 1",
-    "https://openstax.org/details/books/calculus-volume-1",
+    "https://openstax.org/books/calculus-volume-1/pages/preface",
   ],
   [
     /engineering physics/i,
     "University Physics, Volume 3",
-    "https://openstax.org/details/books/university-physics-volume-3",
+    "https://openstax.org/books/university-physics-volume-3/pages/preface",
   ],
   [
     /engineering chemistry/i,
     "Chemistry 2e",
-    "https://openstax.org/details/books/chemistry-2e",
+    "https://openstax.org/books/chemistry-2e/pages/preface",
   ],
   [
     /biology for engineers/i,
     "Biology 2e",
-    "https://openstax.org/details/books/biology-2e",
+    "https://openstax.org/books/biology-2e/pages/preface",
   ],
   [
     /data structure/i,

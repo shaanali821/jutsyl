@@ -387,9 +387,6 @@ summary {
 .reader-theme-choice.selected {
   color: white;
 }
-.pdf-reader-stage {
-  justify-content: safe center;
-}
 .pdf-page-canvas {
   flex: none;
 }
@@ -620,4 +617,11 @@ summary {
   font-weight: 400;
   color: var(--m);
   font-size: 12px;
+}
+
+.open-device-pdf {
+  color: var(--a);
+  font-size: .875rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }

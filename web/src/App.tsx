@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, useEffect, useRef } from "react";
+import { Fragment, lazy, Suspense, useState, useEffect, useRef } from "react";
 import {
   Bookmark,
   BookOpen,
@@ -121,25 +121,41 @@ function Tile({ code, i }: { code: string; i: number }) {
     </span>
   );
 }
-function Books({ course: c }: { course: Course }) {
+type ReaderDocument = { url: string; title: string; initialPage: number };
+function Books({
+  course: c,
+  onRead,
+}: {
+  course: Course;
+  onRead: (doc: ReaderDocument) => void;
+}) {
   const refs = c.books.length ? c.books : suggestions(c);
   return (
     <div className="inside">
-      {openFor(c.title).map(([, title, url]) => (
-        <a
-          key={url}
-          className="resource"
-          href={url}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <BookOpen size={18} />
-          <span>
-            {title}
-            <small>Free online reading · supplementary</small>
-          </span>
-          <ArrowUpRight size={16} />
-        </a>
+      {openFor(c.title).map(([, title, url, pdf]) => (
+        <Fragment key={url}>
+          <a className="resource" href={url} target="_blank" rel="noreferrer">
+            <BookOpen size={18} />
+            <span>
+              {title}
+              <small>Free online reading · supplementary</small>
+            </span>
+            <ArrowUpRight size={16} />
+          </a>
+          {pdf && (
+            <button
+              className="resource"
+              onClick={() => onRead({ url: pdf, title, initialPage: 1 })}
+            >
+              <FileText size={18} />
+              <span>
+                {title}
+                <small>Read original PDF in JUTSYL</small>
+              </span>
+              <ArrowRight size={16} />
+            </button>
+          )}
+        </Fragment>
       ))}
       {refs.length > 0 && (
         <p className="hint">
@@ -268,7 +284,14 @@ export default function App() {
   const [plan, setPlan] = useState("");
   const [open, setOpen] = useState("");
   const [q, setQ] = useState("");
-  const [reader, setReader] = useState<Course | null>(null);
+  const [reader, setReader] = useState<ReaderDocument | null>(null);
+  const filePicker = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const url = reader?.url;
+    return () => {
+      if (url?.startsWith("blob:")) URL.revokeObjectURL(url);
+    };
+  }, [reader]);
   const [kind, setKind] = useState("All subjects");
   const search = useRef<HTMLInputElement>(null);
   const s = parseInt(sem),
@@ -378,7 +401,12 @@ export default function App() {
       </>
     );
     return c.source === "first" ? (
-      <button className="subject" onClick={() => setReader(c)}>
+      <button
+        className="subject"
+        onClick={() =>
+          setReader({ url: "./" + source, initialPage: c.page, title: c.title })
+        }
+      >
         {contents}
       </button>
     ) : (
@@ -655,6 +683,33 @@ export default function App() {
                 <div className="heading">
                   <h2>{tab === "All" ? "Subjects" : tab}</h2>
                   <span>{subset.length} subjects</span>
+                  {!inSaved && (
+                    <>
+                      <button
+                        className="open-device-pdf"
+                        onClick={() => filePicker.current?.click()}
+                      >
+                        Open a PDF
+                      </button>
+                      <input
+                        ref={filePicker}
+                        type="file"
+                        accept=".pdf,application/pdf"
+                        aria-label="Choose a PDF from this device"
+                        hidden
+                        onChange={(event) => {
+                          const file = event.target.files?.[0];
+                          if (file)
+                            setReader({
+                              url: URL.createObjectURL(file),
+                              title: file.name,
+                              initialPage: 1,
+                            });
+                          event.target.value = "";
+                        }}
+                      />
+                    </>
+                  )}
                   {list.length > 12 && (
                     <Select
                       label="Subject type"
@@ -753,7 +808,9 @@ export default function App() {
                           }
                         />
                       )}
-                      {tab === "Books" && open === id && <Books course={c} />}
+                      {tab === "Books" && open === id && (
+                        <Books course={c} onRead={setReader} />
+                      )}
                     </article>
                   );
                 })}
@@ -839,14 +896,9 @@ export default function App() {
       </main>
       {reader && (
         <Suspense
-          fallback={<div className="reader-backdrop">Loading syllabus…</div>}
+          fallback={<div className="reader-backdrop">Loading PDF…</div>}
         >
-          <Reader
-            url={"./" + syllabi.first}
-            initialPage={reader.page}
-            title={reader.title}
-            onClose={() => setReader(null)}
-          />
+          <Reader {...reader} onClose={() => setReader(null)} />
         </Suspense>
       )}
     </div>
