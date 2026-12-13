@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { DocumentLink } from "./DocumentLink";
 import { semesters } from "./catalog";
 
 const oddSource =
@@ -78,13 +79,13 @@ export default function Calendar({ initial }: { initial: number }) {
       <p className="hint">
         B.Tech · Year {Math.ceil(sem / 2)} ·{" "}
         {archive ? "2025–26 archive" : "2026–27"} ·{" "}
-        <a
+        <DocumentLink
+          inline
+          title="JUT academic calendar"
           href={archive ? evenSource : oddSource}
-          target="_blank"
-          rel="noreferrer"
         >
-          JUT calendar ↗
-        </a>
+          JUT calendar
+        </DocumentLink>
       </p>
       <dl>
         {milestones(sem).map(([date, event]) => (
@@ -98,9 +99,13 @@ export default function Calendar({ initial }: { initial: number }) {
         {sem === 8 && (
           <>
             The{" "}
-            <a href={original} target="_blank" rel="noreferrer">
+            <DocumentLink
+              inline
+              href={original}
+              title="Original academic calendar"
+            >
               original calendar
-            </a>{" "}
+            </DocumentLink>{" "}
             lists semester 8. The May update labels the fourth-year table for
             the same batch as semester 6. Confirm the viva dates with your
             college.{" "}

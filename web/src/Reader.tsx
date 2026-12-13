@@ -1,3 +1,4 @@
+import { DownloadPdf, pdfUrl } from "./DocumentLink";
 import workerURL from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -8,7 +9,7 @@ import {
   ZoomOut,
   ChevronLeft,
   ChevronRight as PageNext,
-  Download,
+  ExternalLink,
   Maximize2,
   Minimize2,
 } from "lucide-react";
@@ -157,7 +158,7 @@ export default function Reader({
     const sourceUrl = url.includes("drive.google.com/file/d/")
       ? "https://drive.google.com/uc?export=download&id=" +
         (url.match(/\/d\/([^/]+)/)?.[1] ?? "")
-      : url;
+      : pdfUrl(url);
     const task = pdfjsLib.getDocument({
       url: sourceUrl,
       withCredentials: false,
@@ -170,7 +171,7 @@ export default function Reader({
         }
         setPdf(doc);
         setPageCount(doc.numPages);
-        setPage(initialPage);
+        setPage(Math.max(1, Math.min(doc.numPages, initialPage)));
         setLoading(false);
       })
       .catch((err) => {
@@ -385,8 +386,9 @@ export default function Reader({
               target="_blank"
               rel="noreferrer"
             >
-              <Download size={16} /> Source
+              <ExternalLink size={16} /> Source
             </a>
+            <DownloadPdf url={url} title={title} />
             <button className="reader-tool" onClick={onClose}>
               <X size={18} /> Close
             </button>

@@ -12,6 +12,11 @@ import {
   ChevronDown,
 } from "lucide-react";
 import Calendar from "./Calendar";
+import {
+  DocumentLink,
+  OpenDocument,
+  type ReaderDocument,
+} from "./DocumentLink";
 import { ChooseSubjects, StudyMonths, planned, type Plan } from "./StudyPlan";
 import Illustration from "./Illustration";
 import {
@@ -121,31 +126,18 @@ function Tile({ code, i }: { code: string; i: number }) {
     </span>
   );
 }
-type ReaderDocument = { url: string; title: string; initialPage: number };
-function Books({
-  course: c,
-  onRead,
-}: {
-  course: Course;
-  onRead: (doc: ReaderDocument) => void;
-}) {
+function Books({ course: c }: { course: Course }) {
   const refs = c.books.length ? c.books : suggestions(c);
   return (
     <div className="inside">
       {openFor(c.title).map(([, title, url, pdf]) => (
         <Fragment key={url}>
-          <a className="resource" href={url} target="_blank" rel="noreferrer">
-            <BookOpen size={18} />
-            <span>
-              {title}
-              <small>Free online reading · supplementary</small>
-            </span>
-            <ArrowUpRight size={16} />
-          </a>
           {pdf && (
-            <button
+            <DocumentLink
+              asButton
               className="resource"
-              onClick={() => onRead({ url: pdf, title, initialPage: 1 })}
+              href={pdf}
+              title={title}
             >
               <FileText size={18} />
               <span>
@@ -153,8 +145,20 @@ function Books({
                 <small>Read original PDF in JUTSYL</small>
               </span>
               <ArrowRight size={16} />
-            </button>
+            </DocumentLink>
           )}
+          <a className="resource" href={url} target="_blank" rel="noreferrer">
+            <BookOpen size={18} />
+            <span>
+              {title}
+              <small>
+                {pdf
+                  ? "Publisher’s web edition"
+                  : "Free online reading · supplementary"}
+              </small>
+            </span>
+            <ArrowUpRight size={16} />
+          </a>
         </Fragment>
       ))}
       {refs.length > 0 && (
@@ -194,12 +198,11 @@ function PaperList({ items }: { items: Paper[] }) {
   return (
     <div className="inside">
       {items.map((p) => (
-        <a
+        <DocumentLink
           className="resource"
           key={p.url}
-          target="_blank"
-          rel="noreferrer"
           href={p.url}
+          title={p.title + " · " + p.year}
         >
           <FileText size={19} />
           <span>
@@ -218,22 +221,24 @@ function PaperList({ items }: { items: Paper[] }) {
                 .join(" · ")}
             </small>
           </span>
-          <small>{p.url.includes(".pdf") ? "Open PDF" : "View paper"} ↗</small>
-        </a>
+          <small>
+            {p.url.toLowerCase().includes(".pdf") ? "Read PDF" : "View paper"}
+          </small>
+        </DocumentLink>
       ))}
       {[...new Set(items.map(timetable))].map((link) => {
         if (!link) return null;
         const item = items.find((p) => timetable(p) === link)!;
         return (
-          <a
+          <DocumentLink
+            inline
             className="timetable"
             key={link}
             href={link}
-            target="_blank"
-            rel="noreferrer"
+            title={item.year + " session timetable"}
           >
-            {item.year} session timetable ↗
-          </a>
+            {item.year} session timetable
+          </DocumentLink>
         );
       })}
     </div>
@@ -252,12 +257,11 @@ function Notices() {
         Archive through {notices.asOf}. Check JUT for newer notices.
       </p>
       {notices.entries.map((x) => (
-        <a
+        <DocumentLink
           key={x.id}
           className="resource"
           href={x.url}
-          target="_blank"
-          rel="noreferrer"
+          title={x.title}
         >
           <span>
             {x.title}
@@ -266,7 +270,7 @@ function Notices() {
             </small>
           </span>
           <ArrowUpRight size={17} />
-        </a>
+        </DocumentLink>
       ))}
     </section>
   );
@@ -400,27 +404,19 @@ export default function App() {
         <ArrowRight size={18} />
       </>
     );
-    return c.source === "first" ? (
-      <button
-        className="subject"
-        onClick={() =>
-          setReader({ url: "./" + source, initialPage: c.page, title: c.title })
-        }
-      >
-        {contents}
-      </button>
-    ) : (
-      <a
+    return (
+      <DocumentLink
+        asButton
         className="subject"
         href={source + (c.page ? "#page=" + c.page : "")}
-        target="_blank"
-        rel="noreferrer"
+        title={c.title}
+        initialPage={c.page}
       >
         {contents}
-      </a>
+      </DocumentLink>
     );
   }
-  return (
+  const library = (
     <div className={"app" + (dark ? " dark" : "")}>
       <header className="top">
         <nav>
@@ -672,8 +668,8 @@ export default function App() {
                 {scoped.length > 0 && (
                   <p className="hint">
                     Year refers to the exam session. Month follows the printed
-                    exam date or a published timetable and can fall in the next
-                    calendar year. Older schemes and alternate scans are
+                    exam date or a published timetable and can fall in the
+                    next calendar year. Older schemes and alternate scans are
                     included.
                   </p>
                 )}
@@ -727,8 +723,8 @@ export default function App() {
                 </div>
                 {branch === "EE" && s === 8 && (
                   <p className="hint">
-                    Only the 2018–19 syllabus is available here. The current NEP
-                    list is unverified.{" "}
+                    Only the 2018–19 syllabus is available here. The current
+                    NEP list is unverified.{" "}
                     <a href={jut} target="_blank" rel="noreferrer">
                       Check JUT ↗
                     </a>
@@ -808,9 +804,7 @@ export default function App() {
                           }
                         />
                       )}
-                      {tab === "Books" && open === id && (
-                        <Books course={c} onRead={setReader} />
-                      )}
+                      {tab === "Books" && open === id && <Books course={c} />}
                     </article>
                   );
                 })}
@@ -820,7 +814,9 @@ export default function App() {
                   tab === "Syllabus" && (
                     <p className="hint">
                       Earlier cohort ·{" "}
-                      <a
+                      <DocumentLink
+                        inline
+                        title={"2018–19 " + branch + " structure"}
                         href={
                           syllabi.legacy2018 +
                           "#page=" +
@@ -836,11 +832,9 @@ export default function App() {
                             s -
                             7)
                         }
-                        target="_blank"
-                        rel="noreferrer"
                       >
-                        Open the 2018–19 {branch} structure ↗
-                      </a>
+                        Open the 2018–19 {branch} structure
+                      </DocumentLink>
                     </p>
                   )}
                 {!subset.length && (
@@ -875,16 +869,19 @@ export default function App() {
                 RTC Institute of Technology
               </a>
               ,{" "}
-              <a href="https://jut-connect.vercel.app/syllabus">JUT Connect</a>{" "}
-              and course structure mirrors. Books are indexed references and may
-              contain transcription errors. External links may change.
+              <a href="https://jut-connect.vercel.app/syllabus">
+                JUT Connect
+              </a>{" "}
+              and course structure mirrors. Books are indexed references and
+              may contain transcription errors. External links may change.
             </p>
             <p>
               Papers from{" "}
               <a href="https://www.jharkhandstudy.com/jut-btech.html">
                 Jharkhand Study
               </a>
-              , <a href="https://jut-connect.vercel.app/pyq">JUT Connect</a> and{" "}
+              , <a href="https://jut-connect.vercel.app/pyq">JUT Connect</a>{" "}
+              and{" "}
               <a href="https://dumkaengg.edu.in/questions">
                 Dumka Engineering College
               </a>
@@ -903,4 +900,5 @@ export default function App() {
       )}
     </div>
   );
+  return <OpenDocument.Provider value={setReader}>{library}</OpenDocument.Provider>;
 }

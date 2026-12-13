@@ -625,3 +625,11 @@ summary {
   text-decoration: underline;
   text-underline-offset: .2em;
 }
+
+.pdf-actions { display: flex; align-items: center; min-width: 0; flex: 1; }
+.pdf-actions > :first-child { flex: 1; min-width: 0; }
+.pdf-actions.inline-pdf { display: inline-flex; vertical-align: middle; gap: .25rem; }
+.pdf-download { display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; flex: 0 0 40px; border-radius: 6px; color: var(--m, #44546a); }
+.pdf-download:hover, .pdf-download:focus-visible { background: #8299b82a; color: var(--a, #184b90); }
+.pdf-reader-controls .pdf-download { color: white; }

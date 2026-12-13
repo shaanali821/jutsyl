@@ -186,7 +186,7 @@ test("Session 2024 and the scheduled month in 2025 remain separate", async ({
     "Scheduled 26 March 2025",
   );
   await expect(
-    page.getByRole("link", { name: /2024 session timetable/ }),
+    page.getByRole("link", { name: "2024 session timetable", exact: true }),
   ).toHaveAttribute("href", /Revised-Examination-Program/);
   await page.getByLabel("Exam month").selectOption("April");
   await expect(
@@ -205,7 +205,7 @@ test("Open reading search finds supplementary texts", async ({ page }) => {
     .locator("article")
     .filter({ hasText: "Programming for Problem Solving" });
   await programming.locator(".subject").click();
-  await expect(programming.getByRole("link", { name: /Beej/ })).toHaveAttribute(
+  await expect(programming.getByRole("link", { name: /Beej.*web edition/ })).toHaveAttribute(
     "href",
     "https://beej.us/guide/bgc/html/split/",
   );
@@ -244,7 +244,9 @@ test.describe("Phone PDF reader", () => {
     await page.setViewportSize({ width: 844, height: 390 });
     await expect.poll(width).toBeGreaterThan(original + 200);
     await dialog.getByRole("button", { name: "Text view" }).click();
-    await expect(dialog.getByRole("article")).toContainText("Analyze the dynamics");
+    await expect(dialog.getByRole("article")).toContainText(
+      "Analyze the dynamics",
+    );
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(844);
@@ -275,4 +277,75 @@ test.describe("Phone PDF reader", () => {
     await expect(dialog.getByText("Page 1 of 74")).toBeVisible();
     await expect(dialog).toHaveAccessibleName(/whole-syllabus.pdf/);
   });
+});
+
+test("Reading and downloading a paper are separate actions on mobile", async ({
+  page,
+  context,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const downloads: string[] = [];
+  page.on("download", (d) => downloads.push(d.suggestedFilename()));
+  const bytes = await (
+    await page.request.get("/resources/syllabus/whole-syllabus.pdf")
+  ).body();
+  await page.route("**/pdf?source=**", (route) => {
+    const wantFile =
+      new URL(route.request().url()).searchParams.get("download") === "1";
+    return route.fulfill({
+      contentType: "application/pdf",
+      body: bytes,
+      headers: {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Disposition": wantFile
+          ? 'attachment; filename="exam.pdf"'
+          : "inline",
+      },
+    });
+  });
+  await button(page, "PYQs").click();
+  await page.getByLabel("Exam year").selectOption("2025");
+  const row = page
+    .locator("article")
+    .filter({ hasText: "Engineering Mathematics I" })
+    .first();
+  await row.locator(".subject").click();
+  const start = page.url();
+  await row
+    .getByRole("link", { name: /Read PDF/ })
+    .first()
+    .click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByText("Page 1 of 74")).toBeVisible();
+  expect(downloads).toHaveLength(0);
+  expect(context.pages()).toHaveLength(1);
+  expect(page.url()).toBe(start);
+  const pending = page.waitForEvent("download");
+  await dialog.getByRole("link", { name: /^Download .* PDF$/ }).click();
+  expect((await pending).suggestedFilename()).toMatch(/\.pdf$/i);
+  await expect(dialog).toBeVisible();
+});
+test("External syllabus opens at its catalogue page", async ({ page }) => {
+  const bytes = await (
+    await page.request.get("/resources/syllabus/whole-syllabus.pdf")
+  ).body();
+  await page.route("**/pdf?source=**", (route) =>
+    route.fulfill({
+      contentType: "application/pdf",
+      body: bytes,
+      headers: { "Access-Control-Allow-Origin": "*" },
+    }),
+  );
+  await page.getByLabel("Semester", { exact: true }).selectOption("3rd Sem");
+  const course = courses.find(
+    (c) => c.branches.includes("CSE") && c.semester === 3 && c.page > 1,
+  )!;
+  await page
+    .locator("article .subject")
+    .filter({ hasText: course.title })
+    .first()
+    .click();
+  await expect(
+    page.getByRole("dialog").getByText("Page " + course.page + " of 74"),
+  ).toBeVisible();
 });
